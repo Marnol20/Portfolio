@@ -2,10 +2,11 @@ import React from 'react';
 
 export default function Education(){
   return (
-    <section id="education" style={{padding:'2rem 1rem', maxWidth:900, margin:'0 auto'}}>
+    <section id="education" className="section-shell">
       <h2>Education</h2>
       <ul>
-        <li>BS in Computer Science — University</li>
+        <li>BS Information Technology</li>
+        <li>University of Cebu Lapu-Lapu Mandaue</li>
       </ul>
     </section>
   );

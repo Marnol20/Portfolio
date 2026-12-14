@@ -3,14 +3,16 @@ import projects from '../data/projects';
 
 export default function Projects(){
   return (
-    <section id="projects" style={{padding:'2rem 1rem', maxWidth:900, margin:'0 auto'}}>
-      <h2>Projects</h2>
-      <div style={{display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))', gap:16}}>
+    <section id="projects" className="section-shell">
+      <div className="section-heading"><div><span className="section-kicker">SELECTED WORK</span><h2>Built with intent<span>.</span></h2></div><span className="section-index">01 / 03</span></div>
+      <div className="project-grid">
         {projects.map(p => (
-          <article key={p.id} style={{padding:12, border:'1px solid #eaeaea', borderRadius:6}}>
+          <article className="project-card" key={p.id}>
+            <div className="card-glow" />
+            <span className="project-number">0{p.id}</span>
             <h3>{p.title}</h3>
             <p>{p.description}</p>
-            {p.link && <a href={p.link} target="_blank" rel="noreferrer">View</a>}
+            <div className="project-footer"><span>{p.tech?.join('  ·  ')}</span>{p.link && <a href={p.link} target="_blank" rel="noreferrer">View ↗</a>}</div>
           </article>
         ))}
       </div>

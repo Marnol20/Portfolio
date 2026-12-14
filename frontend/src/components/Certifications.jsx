@@ -2,10 +2,10 @@ import React from 'react';
 
 export default function Certifications(){
   return (
-    <section id="certifications" style={{padding:'2rem 1rem', maxWidth:900, margin:'0 auto'}}>
+    <section id="certifications" className="section-shell">
       <h2>Certifications</h2>
       <ul>
-        <li>Certification name — Issuer</li>
+        <li>Your actual certificates</li>
       </ul>
     </section>
   );

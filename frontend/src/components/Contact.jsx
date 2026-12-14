@@ -2,9 +2,15 @@ import React from 'react';
 
 export default function Contact(){
   return (
-    <section id="contact" style={{padding:'2rem 1rem', maxWidth:900, margin:'0 auto'}}>
-      <h2>Contact</h2>
-      <p>Email: <a href="mailto:you@example.com">you@example.com</a></p>
+    <section id="contact" className="section-shell contact-section">
+      <h2>Let's build something.</h2>
+      <p>
+        <a className="contact-link" data-tooltip="tolo.marnoljay.2@gmail.com" href="mailto:tolo.marnoljay.2@gmail.com">Email</a>
+        <span> · </span>
+        <a className="contact-link" data-tooltip="github.com/Marnol20" href="https://github.com/Marnol20" target="_blank" rel="noreferrer">GitHub</a>
+        <span> · </span>
+        <a className="contact-link" data-tooltip="linkedin.com/in/marnol-jay-tolo-309ab62a0" href="https://www.linkedin.com/in/marnol-jay-tolo-309ab62a0" target="_blank" rel="noreferrer">LinkedIn</a>
+      </p>
     </section>
   );
 }

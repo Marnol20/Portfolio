@@ -1,16 +1,32 @@
 import React from 'react';
 
-const skillList = ['JavaScript', 'React', 'Node.js', 'Express', 'HTML', 'CSS'];
+const skillGroups = [
+  {
+    label: 'Technical skills',
+    items: ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'PHP', 'Laravel', 'C#', 'Java', 'Python', 'MySQL', 'Figma', 'GitHub', 'IoT', 'AI', 'Railway', 'Vercel'],
+  },
+  {
+    label: 'Soft skills',
+    items: ['Teamwork', 'Consistency', 'Integrity'],
+  },
+];
 
 export default function Skills(){
   return (
-    <section id="skills" style={{padding:'2rem 1rem', maxWidth:900, margin:'0 auto'}}>
+    <section id="skills" className="section-shell">
       <h2>Skills</h2>
-      <ul style={{display:'flex', gap:'1rem', flexWrap:'wrap', listStyle:'none', padding:0}}>
-        {skillList.map(s => (
-          <li key={s} style={{padding:'0.5rem 1rem', background:'#f1f1f1', borderRadius:6}}>{s}</li>
+      <div className="skill-groups">
+        {skillGroups.map((group) => (
+          <div className="skill-group" key={group.label}>
+            <span className="skill-group-label">{group.label}</span>
+            <ul className="skill-list">
+              {group.items.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
     </section>
   );
 }
