@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './App.css';
 import portrait from './assets/images/marnol-jay-tolo-new.png';
 import CursorTrail from './components/CursorTrail';
@@ -49,6 +49,8 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [introComplete, setIntroComplete] = useState(false);
+  const heroRef = useRef(null);
+  const portraitWrapRef = useRef(null);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -104,6 +106,95 @@ function App() {
     return () => revealObserver.disconnect();
   }, []);
 
+  useEffect(() => {
+    const heroEl = heroRef.current;
+    const wrapEl = portraitWrapRef.current;
+    if (!heroEl || !wrapEl) return undefined;
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const coarsePointerQuery = window.matchMedia('(hover: none), (pointer: coarse)');
+    if (reducedMotionQuery.matches || coarsePointerQuery.matches) return undefined;
+
+    let targetRx = 0;
+    let targetRy = 0;
+    let targetSx = 0;
+    let targetSy = 0;
+    let curRx = 0;
+    let curRy = 0;
+    let curSx = 0;
+    let curSy = 0;
+    let rafId = null;
+
+    const tick = () => {
+      const ease = 0.075;
+      curRx += (targetRx - curRx) * ease;
+      curRy += (targetRy - curRy) * ease;
+      curSx += (targetSx - curSx) * ease;
+      curSy += (targetSy - curSy) * ease;
+
+      wrapEl.style.setProperty('--tilt-x', `${curRx.toFixed(3)}deg`);
+      wrapEl.style.setProperty('--tilt-y', `${curRy.toFixed(3)}deg`);
+      wrapEl.style.setProperty('--shift-x', `${curSx.toFixed(2)}px`);
+      wrapEl.style.setProperty('--shift-y', `${curSy.toFixed(2)}px`);
+
+      const settled =
+        Math.abs(targetRx - curRx) < 0.005 &&
+        Math.abs(targetRy - curRy) < 0.005 &&
+        Math.abs(targetSx - curSx) < 0.01 &&
+        Math.abs(targetSy - curSy) < 0.01;
+
+      if (settled) {
+        rafId = null;
+      } else {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const scheduleTick = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const handlePointerMove = (event) => {
+      if (event.pointerType === 'touch') return;
+      const rect = heroEl.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2));
+      const ny = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
+
+      targetRy = nx * 3.8;
+      targetRx = -ny * 3.0;
+      targetSx = nx * 7;
+      targetSy = ny * 5;
+      scheduleTick();
+    };
+
+    const handlePointerLeave = () => {
+      targetRx = 0;
+      targetRy = 0;
+      targetSx = 0;
+      targetSy = 0;
+      scheduleTick();
+    };
+
+    heroEl.addEventListener('pointermove', handlePointerMove, { passive: true });
+    heroEl.addEventListener('pointerleave', handlePointerLeave, { passive: true });
+
+    return () => {
+      heroEl.removeEventListener('pointermove', handlePointerMove);
+      heroEl.removeEventListener('pointerleave', handlePointerLeave);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      wrapEl.style.removeProperty('--tilt-x');
+      wrapEl.style.removeProperty('--tilt-y');
+      wrapEl.style.removeProperty('--shift-x');
+      wrapEl.style.removeProperty('--shift-y');
+    };
+  }, []);
+
   const closeMenu = () => setMenuOpen(false);
 
   return (
@@ -130,7 +221,7 @@ function App() {
       </header>
 
       <main>
-        <section id="home" className="hero container">
+        <section id="home" className="hero container" ref={heroRef}>
           <div className="hero-guide" aria-hidden="true"><span>01</span><i /><span>04</span></div>
           <div className="hero-copy">
             <p className="eyebrow reveal reveal-one">BSIT STUDENT <i /> DEVELOPER</p>
@@ -145,7 +236,7 @@ function App() {
               <small><span className={backendStatus === 'API online' ? 'online' : ''} /> {backendStatus}</small>
             </div>
           </div>
-          <div className="portrait-wrap reveal reveal-portrait">
+          <div className="portrait-wrap reveal reveal-portrait" ref={portraitWrapRef}>
             <div className="portrait-backdrop" aria-hidden="true">
               <span className="portrait-monogram">MJT</span>
               <span className="portrait-liquid" />
