@@ -11,9 +11,30 @@ const projects = [
 ];
 
 const skillGroups = [
-  ['Frontend', ['HTML', 'CSS', 'JavaScript', 'React', 'Figma']],
-  ['Backend & Database', ['Node.js', 'PHP', 'Laravel', 'C#', 'Java', 'Python', 'MySQL']],
-  ['Tools & Deployment', ['GitHub', 'IoT', 'Artificial Intelligence', 'Railway', 'Vercel']],
+  [
+    'Frontend Development',
+    ['HTML', 'CSS', 'JavaScript', 'React', 'Figma', 'Bootstrap', 'Tailwind CSS', 'Responsive Web Design'],
+  ],
+  [
+    'Backend Development',
+    ['Node.js', 'PHP', 'Laravel', 'C#', 'Java', 'Python'],
+  ],
+  [
+    'Database Management',
+    ['MySQL', 'PostgreSQL', 'Database Design', 'Database Normalization', 'SQL Query Optimization', 'Supabase'],
+  ],
+  [
+    'Tools & Development',
+    ['GitHub', 'Git', 'Visual Studio Code', 'Visual Studio', 'Postman', 'Docker', 'XAMPP', 'phpMyAdmin', 'Linux / Ubuntu', 'Cisco Packet Tracer'],
+  ],
+  [
+    'Cloud & Deployment',
+    ['Railway', 'Vercel'],
+  ],
+  [
+    'IoT & Artificial Intelligence',
+    ['Internet of Things (IoT)', 'Artificial Intelligence (AI)', 'ESP32', 'Arduino IDE', 'HTTP Communication', 'Sensor Integration', 'IoT System Integration'],
+  ],
 ];
 
 const navItems = [['home', 'Home'], ['projects', 'Projects'], ['skills', 'Skills'], ['contact', 'Contact']];
@@ -170,8 +191,28 @@ function App() {
         </section>
 
         <section id="skills" className="section container skills-section">
-          <div className="section-intro reveal"><p className="eyebrow">03 / CAPABILITIES</p><h2>Tools I use to build<br /><em>and experiment.</em></h2><p>A growing set of tools and technologies used to learn, build, and ship practical projects.</p></div>
-          <div className="skills-grid reveal">{skillGroups.map(([group, skills], index) => <div className="skill-group" key={group}><span className="skill-number">0{index + 1}</span><h3>{group}</h3><ul>{skills.map((skill) => <li key={skill}>{skill}</li>)}</ul></div>)}</div>
+          <div className="section-intro reveal">
+            <p className="eyebrow">03 / CAPABILITIES</p>
+            <h2>Tools I use to build<br /><em>and experiment.</em></h2>
+            <p>A growing set of tools and technologies used to learn, build, and ship practical projects.</p>
+          </div>
+          <div className="skills-grid">
+            {skillGroups.map(([group, skills], index) => (
+              <div
+                className="skill-group reveal"
+                style={{ '--skill-delay': `${index * 65}ms` }}
+                key={group}
+              >
+                <span className="skill-number">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{group}</h3>
+                <ul>
+                  {skills.map((skill) => (
+                    <li key={skill}>{skill}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section id="contact" className="contact container reveal"><p className="eyebrow">04 / CONTACT</p><h2>Have something<br /><em>worth building?</em></h2><p className="contact-copy">I&apos;m open to learning, collaborating, and contributing to useful software projects.</p><div className="contact-links"><a href="mailto:tolo.marnoljay.2@gmail.com" data-detail="tolo.marnoljay.2@gmail.com" aria-label="Email: tolo.marnoljay.2@gmail.com">Let&apos;s talk <Arrow /></a><a href="https://github.com/Marnol20" target="_blank" rel="noreferrer" data-detail="github.com/Marnol20" aria-label="GitHub: github.com/Marnol20">GitHub <Arrow /></a><a href="https://www.linkedin.com/in/marnol-jay-tolo-309ab62a0" target="_blank" rel="noreferrer" data-detail="linkedin.com/in/marnol-jay-tolo-309ab62a0" aria-label="LinkedIn: linkedin.com/in/marnol-jay-tolo-309ab62a0">LinkedIn <Arrow /></a></div></section>
