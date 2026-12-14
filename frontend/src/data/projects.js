@@ -2,9 +2,9 @@ const projects = [
   {
     id: '1',
     title: 'AquaGas',
-    description: 'An AI-IoT mobile application for gas monitoring and safety. AquaGas brings organic-waste tracking, biogas monitoring, AI analysis, and early-warning alerts into one community-focused platform.',
+    description: 'An AI-IoT mobile platform for biogas monitoring and safety featuring real-time methane, pressure, and temperature telemetry, automated safety alerts and valve interlocks, Random Forest AI biogas yield predictions, and waste collection scheduling.',
     link: 'https://github.com/ZildjianFreudPino/aquagas-ai-iot',
-    tech: ['React', 'Express']
+    tech: ['Flutter', 'Node.js', 'TypeScript', 'FastAPI', 'ESP32', 'Supabase']
   },
   {
     id: '2',
