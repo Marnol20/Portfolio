@@ -8,13 +8,6 @@ const projects = [
   },
   {
     id: '2',
-    title: 'Alumni System',
-    description: 'A centralized platform for alumni records and engagement.',
-    link: 'https://github.com/Marnol20/APPSDEV-BOOKMONITORING',
-    tech: ['Laravel', 'MySQL']
-  },
-  {
-    id: '3',
     title: 'SmartAssist',
     description: 'Idea / not yet built. SmartAssist uses an AI API to provide personalized help based on the user’s role and tasks. Users enter tasks, deadlines, and schedules, then the AI suggests priorities, organizes schedules, and identifies tasks that need attention. It is designed to focus on task management, scheduling, productivity, and role-related support.',
     link: null,

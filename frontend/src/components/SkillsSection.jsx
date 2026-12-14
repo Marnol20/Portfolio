@@ -1,0 +1,460 @@
+import { useState } from 'react';
+
+const SKILL_CATEGORIES = [
+  {
+    id: 'frontend',
+    number: '01',
+    shortLabel: 'Frontend',
+    title: 'Frontend Development',
+    skills: [
+      { name: 'HTML', icon: 'html', accent: '#f97316' },
+      { name: 'CSS', icon: 'css', accent: '#38bdf8' },
+      { name: 'JavaScript', icon: 'js', accent: '#facc15' },
+      { name: 'React', icon: 'react', accent: '#38bdf8' },
+      { name: 'Figma', icon: 'figma', accent: '#c084fc' },
+      { name: 'Bootstrap', icon: 'bootstrap', accent: '#a78bfa' },
+      { name: 'Tailwind CSS', icon: 'tailwind', accent: '#2dd4bf' },
+      { name: 'Responsive Web Design', icon: 'responsive', accent: '#78e695' },
+    ],
+  },
+  {
+    id: 'backend',
+    number: '02',
+    shortLabel: 'Backend',
+    title: 'Backend Development',
+    skills: [
+      { name: 'Node.js', icon: 'node', accent: '#78e695' },
+      { name: 'PHP', icon: 'php', accent: '#818cf8' },
+      { name: 'Laravel', icon: 'laravel', accent: '#f87171' },
+      { name: 'C#', icon: 'csharp', accent: '#a78bfa' },
+      { name: 'Java', icon: 'java', accent: '#fb923c' },
+      { name: 'Python', icon: 'python', accent: '#facc15' },
+    ],
+  },
+  {
+    id: 'database',
+    number: '03',
+    shortLabel: 'Database',
+    title: 'Database Management',
+    skills: [
+      { name: 'MySQL', icon: 'database', accent: '#38bdf8' },
+      { name: 'PostgreSQL', icon: 'postgres', accent: '#60a5fa' },
+      { name: 'Database Design', icon: 'schema', accent: '#78e695' },
+      { name: 'Database Normalization', icon: 'layers', accent: '#34d399' },
+      { name: 'SQL Query Optimization', icon: 'bolt', accent: '#78e695' },
+      { name: 'Supabase', icon: 'supabase', accent: '#3ecf8e' },
+    ],
+  },
+  {
+    id: 'tools',
+    number: '04',
+    shortLabel: 'Tools',
+    title: 'Tools & Development',
+    skills: [
+      { name: 'GitHub', icon: 'github', accent: '#e2e8f0' },
+      { name: 'Git', icon: 'git', accent: '#fb923c' },
+      { name: 'Visual Studio Code', icon: 'code', accent: '#38bdf8' },
+      { name: 'Visual Studio', icon: 'ide', accent: '#a78bfa' },
+      { name: 'Postman', icon: 'postman', accent: '#fb923c' },
+      { name: 'Docker', icon: 'docker', accent: '#38bdf8' },
+      { name: 'XAMPP', icon: 'server', accent: '#fb923c' },
+      { name: 'phpMyAdmin', icon: 'table', accent: '#60a5fa' },
+      { name: 'Linux / Ubuntu', icon: 'terminal', accent: '#f97316' },
+      { name: 'Cisco Packet Tracer', icon: 'network', accent: '#38bdf8' },
+    ],
+  },
+  {
+    id: 'cloud',
+    number: '05',
+    shortLabel: 'Cloud',
+    title: 'Cloud & Deployment',
+    skills: [
+      { name: 'Railway', icon: 'railway', accent: '#c084fc' },
+      { name: 'Vercel', icon: 'vercel', accent: '#f4f7f5' },
+    ],
+  },
+  {
+    id: 'iot-ai',
+    number: '06',
+    shortLabel: 'IoT & AI',
+    title: 'IoT & Artificial Intelligence',
+    skills: [
+      { name: 'Internet of Things (IoT)', icon: 'iot', accent: '#78e695' },
+      { name: 'Artificial Intelligence (AI)', icon: 'ai', accent: '#34d399' },
+      { name: 'ESP32', icon: 'chip', accent: '#78e695' },
+      { name: 'Arduino IDE', icon: 'arduino', accent: '#2dd4bf' },
+      { name: 'HTTP Communication', icon: 'globe', accent: '#38bdf8' },
+      { name: 'Sensor Integration', icon: 'sensor', accent: '#78e695' },
+      { name: 'IoT System Integration', icon: 'workflow', accent: '#34d399' },
+    ],
+  },
+];
+
+function TechIcon({ type }) {
+  const props = {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.7',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    'aria-hidden': 'true',
+  };
+
+  switch (type) {
+    case 'react':
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
+          <ellipse cx="12" cy="12" rx="9" ry="3.6" />
+          <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)" />
+          <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)" />
+        </svg>
+      );
+    case 'html':
+      return (
+        <svg {...props}>
+          <path d="M4 3l1.5 16.5L12 21l6.5-1.5L20 3H4z" />
+          <path d="M8.5 8h7M9 12h6l-.5 4L12 17l-2.5-1" />
+        </svg>
+      );
+    case 'css':
+      return (
+        <svg {...props}>
+          <path d="M4 3l1.5 16.5L12 21l6.5-1.5L20 3H4z" />
+          <path d="M8 8.5h8l-1 4H9.5l.4 3.2L12 16.5l2.2-.8" />
+        </svg>
+      );
+    case 'js':
+      return (
+        <svg {...props}>
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <path d="M10.5 10v5.5a1.5 1.5 0 0 1-3 0" />
+          <path d="M16.5 11.2c-.3-.7-1-1.2-1.8-1.2-1 0-1.7.6-1.7 1.4 0 2.1 3.7 1.2 3.7 3.5 0 1-.8 1.8-2 1.8-1 0-1.8-.5-2.1-1.3" />
+        </svg>
+      );
+    case 'figma':
+      return (
+        <svg {...props}>
+          <path d="M9 3h3v6H9a3 3 0 0 1 0-6z" />
+          <path d="M12 3h3a3 3 0 0 1 0 6h-3V3z" />
+          <path d="M9 9h3v6H9a3 3 0 0 1 0-6z" />
+          <circle cx="15" cy="12" r="3" />
+          <path d="M9 15h3v3a3 3 0 1 1-3-3z" />
+        </svg>
+      );
+    case 'bootstrap':
+      return (
+        <svg {...props}>
+          <rect x="4" y="3" width="16" height="18" rx="4" />
+          <path d="M9.5 8h3.4a2 2 0 0 1 0 4H9.5V8zM9.5 12h3.8a2 2 0 0 1 0 4H9.5v-4z" />
+        </svg>
+      );
+    case 'tailwind':
+      return (
+        <svg {...props}>
+          <path d="M3.5 10.5c1.2-3 3.2-4.5 6-4.5 3.6 0 4.3 2.7 6.2 3.2 1.3.3 2.4-.2 3.3-1.4-1.2 3-3.2 4.5-6 4.5-3.6 0-4.3-2.7-6.2-3.2-1.3-.3-2.4.2-3.3 1.4z" />
+          <path d="M5 16.5c1.2-3 3.2-4.5 6-4.5 3.6 0 4.3 2.7 6.2 3.2 1.3.3 2.4-.2 3.3-1.4-1.2 3-3.2 4.5-6 4.5-3.6 0-4.3-2.7-6.2-3.2-1.3-.3-2.4.2-3.3 1.4z" />
+        </svg>
+      );
+    case 'responsive':
+      return (
+        <svg {...props}>
+          <rect x="2.5" y="4.5" width="14" height="10.5" rx="1.8" />
+          <path d="M6.5 18.5h6M9.5 15v3.5" />
+          <rect x="16" y="9" width="5.5" height="10" rx="1.2" />
+        </svg>
+      );
+    case 'node':
+      return (
+        <svg {...props}>
+          <path d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z" />
+          <path d="M9.5 15V9l5 6V9" />
+        </svg>
+      );
+    case 'php':
+      return (
+        <svg {...props}>
+          <ellipse cx="12" cy="12" rx="9.5" ry="5.5" />
+          <path d="M7.5 14v-4h1.6a1.2 1.2 0 0 1 0 2.4H7.5M12 10v4M14.5 14v-4h1.6a1.2 1.2 0 0 1 0 2.4h-1.6" />
+        </svg>
+      );
+    case 'laravel':
+      return (
+        <svg {...props}>
+          <path d="M4 7l4-2.3L12 7v4.6l4-2.3 4 2.3V16l-8 4.6L4 16V7z" />
+          <path d="M12 11.6V20.6M4 7l8 4.6" />
+        </svg>
+      );
+    case 'csharp':
+      return (
+        <svg {...props}>
+          <path d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z" />
+          <path d="M11 9.5a2.8 2.8 0 1 0 0 5M14.5 9.5v5M16.8 9.5v5M13.5 11.2h4.2M13.5 13.2h4.2" />
+        </svg>
+      );
+    case 'java':
+      return (
+        <svg {...props}>
+          <path d="M6 12h9v4a4.5 4.5 0 0 1-9 0v-4z" />
+          <path d="M15 13h2a2 2 0 0 1 0 4h-2" />
+          <path d="M9 5c1 1.2-1 2.4 0 3.6M12.5 4.5c1 1.2-1 2.4 0 3.6" />
+          <path d="M5 20.5h12" />
+        </svg>
+      );
+    case 'python':
+      return (
+        <svg {...props}>
+          <path d="M12 3c-3 0-3.5 1.3-3.5 2.8V8h6.5v1H7.5C5.2 9 4 10.5 4 13s1.2 3.8 3.2 3.8H9v-2.2c0-1.6 1.2-2.8 2.8-2.8h4.4c1.3 0 2.3-1 2.3-2.3V5.8C18.5 4.2 17 3 12 3z" />
+          <path d="M12 21c3 0 3.5-1.3 3.5-2.8V16H9v-1h7.5c2.3 0 3.5-1.5 3.5-4s-1.2-3.8-3.2-3.8H15v2.2c0 1.6-1.2 2.8-2.8 2.8H7.8c-1.3 0-2.3 1-2.3 2.3v3.7C5.5 19.8 7 21 12 21z" />
+        </svg>
+      );
+    case 'database':
+    case 'postgres':
+      return (
+        <svg {...props}>
+          <ellipse cx="12" cy="5.5" rx="7.5" ry="3" />
+          <path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13" />
+          <path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3" />
+        </svg>
+      );
+    case 'schema':
+      return (
+        <svg {...props}>
+          <rect x="3" y="4" width="7" height="5" rx="1.2" />
+          <rect x="14" y="4" width="7" height="5" rx="1.2" />
+          <rect x="8.5" y="15" width="7" height="5" rx="1.2" />
+          <path d="M6.5 9v3h11V9M12 12v3" />
+        </svg>
+      );
+    case 'layers':
+      return (
+        <svg {...props}>
+          <path d="M12 3L3 8l9 5 9-5-9-5z" />
+          <path d="M3 12.5l9 5 9-5" />
+          <path d="M3 17l9 5 9-5" />
+        </svg>
+      );
+    case 'bolt':
+    case 'supabase':
+      return (
+        <svg {...props}>
+          <path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12l1-8z" />
+        </svg>
+      );
+    case 'github':
+      return (
+        <svg {...props}>
+          <path d="M9 19c-4.5 1.4-4.5-2.3-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+        </svg>
+      );
+    case 'git':
+      return (
+        <svg {...props}>
+          <circle cx="6" cy="6" r="2.2" />
+          <circle cx="18" cy="6" r="2.2" />
+          <circle cx="6" cy="18" r="2.2" />
+          <path d="M6 8.2v7.6M18 8.2a6 6 0 0 1-6 6H8.2" />
+        </svg>
+      );
+    case 'code':
+    case 'ide':
+      return (
+        <svg {...props}>
+          <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" />
+        </svg>
+      );
+    case 'postman':
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M9 15l6-6M10.5 9H15v4.5" />
+        </svg>
+      );
+    case 'docker':
+      return (
+        <svg {...props}>
+          <path d="M3 13h15.5c.8 0 1.8-.3 2.5-1-.5-1-1.5-1.5-2.5-1.5-.3 0-.6.1-.8.2-.2-1.2-.8-2.2-1.7-2.8-.6.8-.9 1.8-.7 2.8H3z" />
+          <path d="M3 13c0 4.2 3.2 7 8 7 5.5 0 9-3 10-7" />
+          <path d="M6 10h2.5v2.5H6zM9.5 10H12v2.5H9.5zM13 10h2.5v2.5H13zM9.5 6.8H12v2.5H9.5z" />
+        </svg>
+      );
+    case 'server':
+      return (
+        <svg {...props}>
+          <rect x="3.5" y="4" width="17" height="6.5" rx="1.5" />
+          <rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5" />
+          <circle cx="7.5" cy="7.2" r="0.8" fill="currentColor" stroke="none" />
+          <circle cx="7.5" cy="16.8" r="0.8" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case 'table':
+      return (
+        <svg {...props}>
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+          <path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10" />
+        </svg>
+      );
+    case 'terminal':
+      return (
+        <svg {...props}>
+          <rect x="3" y="4" width="18" height="16" rx="2.2" />
+          <path d="M7.5 10l3 2.5-3 2.5M12.5 15h4" />
+        </svg>
+      );
+    case 'network':
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="5" r="2.2" />
+          <circle cx="5.5" cy="18" r="2.2" />
+          <circle cx="18.5" cy="18" r="2.2" />
+          <path d="M12 7.2V12m0 0L6.8 16.2M12 12l5.2 4.2" />
+        </svg>
+      );
+    case 'railway':
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M6 14.5h12M7.5 11.5h9a2 2 0 0 0-2-2h-5a2 2 0 0 0-2 2zM8.5 17h7" />
+        </svg>
+      );
+    case 'vercel':
+      return (
+        <svg {...props}>
+          <path d="M12 4.5L21 19.5H3L12 4.5z" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case 'iot':
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="2.3" />
+          <path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9.2 9.2 0 0 0 0 13M18.5 5.5a9.2 9.2 0 0 1 0 13" />
+        </svg>
+      );
+    case 'ai':
+      return (
+        <svg {...props}>
+          <path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z" />
+          <path d="M18.5 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" />
+        </svg>
+      );
+    case 'chip':
+      return (
+        <svg {...props}>
+          <rect x="7" y="7" width="10" height="10" rx="1.8" />
+          <path d="M9.5 3.5V7M14.5 3.5V7M9.5 17v3.5M14.5 17v3.5M3.5 9.5H7M3.5 14.5H7M17 9.5h3.5M17 14.5h3.5" />
+        </svg>
+      );
+    case 'arduino':
+      return (
+        <svg {...props}>
+          <path d="M7.5 16a4 4 0 1 1 0-8c2.6 0 4.5 8 9 8a4 4 0 1 0 0-8c-4.5 0-6.4 8-9 8z" />
+          <path d="M6.2 12h2.6M15.2 12h2.6M16.5 10.7v2.6" />
+        </svg>
+      );
+    case 'globe':
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="8.5" />
+          <ellipse cx="12" cy="12" rx="3.8" ry="8.5" />
+          <path d="M3.8 12h16.4" />
+        </svg>
+      );
+    case 'sensor':
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" />
+        </svg>
+      );
+    case 'workflow':
+    default:
+      return (
+        <svg {...props}>
+          <rect x="3.5" y="4.5" width="6" height="6" rx="1.2" />
+          <rect x="14.5" y="13.5" width="6" height="6" rx="1.2" />
+          <path d="M9.5 7.5h5a2 2 0 0 1 2 2v4M14.5 16.5h-5a2 2 0 0 1-2-2v-4" />
+        </svg>
+      );
+  }
+}
+
+export default function SkillsSection() {
+  const [activeFilter, setActiveFilter] = useState('all');
+
+  const visibleCategories =
+    activeFilter === 'all'
+      ? SKILL_CATEGORIES
+      : SKILL_CATEGORIES.filter((cat) => cat.id === activeFilter);
+
+  return (
+    <section id="skills" className="section container skills-section">
+      <div className="section-intro reveal">
+        <p className="eyebrow">03 / CAPABILITIES</p>
+        <h2>
+          Tools I use to build
+          <br />
+          <em>and experiment.</em>
+        </h2>
+        <p>
+          A growing set of tools and technologies used to learn, build, and ship practical projects.
+        </p>
+      </div>
+
+      <div className="skills-filter-bar reveal" role="tablist" aria-label="Filter skills by category">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeFilter === 'all'}
+          className={`skills-filter-pill ${activeFilter === 'all' ? 'is-active' : ''}`}
+          onClick={() => setActiveFilter('all')}
+        >
+          All
+        </button>
+        {SKILL_CATEGORIES.map((category) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeFilter === category.id}
+            className={`skills-filter-pill ${activeFilter === category.id ? 'is-active' : ''}`}
+            onClick={() => setActiveFilter(category.id)}
+            key={category.id}
+          >
+            {category.shortLabel}
+          </button>
+        ))}
+      </div>
+
+      <div className="skills-groups-stack">
+        {visibleCategories.map((category) => (
+          <div className="skills-category-block" key={category.id}>
+            <div className="skills-category-head">
+              <span className="skill-number">{category.number}</span>
+              <h3>{category.title}</h3>
+              <span className="skills-category-count">{category.skills.length} tools</span>
+            </div>
+            <div className="skill-cards-grid">
+              {category.skills.map((skill) => (
+                <div
+                  className="skill-card"
+                  style={{ '--skill-accent': skill.accent }}
+                  key={skill.name}
+                >
+                  <span className="skill-card-icon">
+                    <TechIcon type={skill.icon} />
+                  </span>
+                  <span className="skill-card-name">{skill.name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="strengths-bar reveal" aria-label="Personal strengths">
+        <span className="strengths-label">PERSONAL STRENGTHS</span>
+        <p>Teamwork, consistency, integrity, and willingness to learn.</p>
+      </div>
+    </section>
+  );
+}

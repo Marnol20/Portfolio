@@ -1,41 +1,49 @@
 import { useEffect, useRef, useState } from 'react';
 import './App.css';
 import portrait from './assets/images/marnol-jay-tolo-suit.png';
+import tuloclicksPreview from './assets/images/tuloclicks-preview.jpg';
+import aquagasUserDashboard from './assets/images/aquagas-user-dashboard.png';
+import aquagasAdminDashboard from './assets/images/aquagas-admin-dashboard.png';
 import CursorTrail from './components/CursorTrail';
 import ScrollControls from './components/ScrollControls';
+import SkillsSection from './components/SkillsSection';
 
 const projects = [
-  { number: '01', title: 'TuloClicks', description: 'An event and conference management system built to simplify planning, coordination, and attendee workflows.', stack: ['React', 'Node.js'], github: 'https://github.com/Marnol20/TuloClicks', label: 'FEATURED PROJECT', featured: true, image: null },
-  { number: '02', title: 'AquaGas', description: 'An AI-IoT mobile platform for biogas monitoring and safety featuring real-time methane, pressure, and temperature telemetry, automated safety alerts and valve interlocks, Random Forest AI biogas yield predictions, and waste collection scheduling.', stack: ['Flutter', 'Node.js', 'FastAPI', 'ESP32', 'Supabase'], github: 'https://github.com/ZildjianFreudPino/aquagas-ai-iot', label: 'CAPSTONE / AI + IOT', image: null },
-  { number: '03', title: 'Alumni System', description: 'A centralized platform for alumni records, communication, and engagement.', stack: ['Laravel', 'MySQL'], github: 'https://github.com/Marnol20/APPSDEV-BOOKMONITORING', label: 'WEB SYSTEM', image: null },
-  { number: '04', title: 'SmartAssist', description: 'A planned AI productivity concept for tasks, schedules, deadlines, and role-specific support.', stack: ['AI API', 'Productivity'], status: 'Concept / planned', label: 'CONCEPT / PLANNED', concept: true, image: null },
-];
-
-const skillGroups = [
-  [
-    'Frontend Development',
-    ['HTML', 'CSS', 'JavaScript', 'React', 'Figma', 'Bootstrap', 'Tailwind CSS', 'Responsive Web Design'],
-  ],
-  [
-    'Backend Development',
-    ['Node.js', 'PHP', 'Laravel', 'C#', 'Java', 'Python'],
-  ],
-  [
-    'Database Management',
-    ['MySQL', 'PostgreSQL', 'Database Design', 'Database Normalization', 'SQL Query Optimization', 'Supabase'],
-  ],
-  [
-    'Tools & Development',
-    ['GitHub', 'Git', 'Visual Studio Code', 'Visual Studio', 'Postman', 'Docker', 'XAMPP', 'phpMyAdmin', 'Linux / Ubuntu', 'Cisco Packet Tracer'],
-  ],
-  [
-    'Cloud & Deployment',
-    ['Railway', 'Vercel'],
-  ],
-  [
-    'IoT & Artificial Intelligence',
-    ['Internet of Things (IoT)', 'Artificial Intelligence (AI)', 'ESP32', 'Arduino IDE', 'HTTP Communication', 'Sensor Integration', 'IoT System Integration'],
-  ],
+  {
+    number: '01',
+    title: 'TuloClicks',
+    description: 'An event and conference management system built to simplify planning, coordination, and attendee workflows.',
+    stack: ['React', 'Node.js'],
+    github: 'https://github.com/Marnol20/TuloClicks',
+    label: 'FEATURED PROJECT',
+    featured: true,
+    image: tuloclicksPreview,
+    caption: 'PLATFORM PREVIEW',
+  },
+  {
+    number: '02',
+    title: 'AquaGas',
+    description: 'An AI-IoT mobile platform for biogas monitoring and safety featuring real-time methane, pressure, and temperature telemetry, automated safety alerts and valve interlocks, Random Forest AI biogas yield predictions, and waste collection scheduling.',
+    stack: ['Flutter', 'Node.js', 'FastAPI', 'ESP32', 'Supabase'],
+    github: 'https://github.com/ZildjianFreudPino/aquagas-ai-iot',
+    label: 'CAPSTONE / AI + IOT',
+    image: null,
+    gallery: [
+      { src: aquagasUserDashboard, label: 'User Dashboard' },
+      { src: aquagasAdminDashboard, label: 'Admin Dashboard' },
+    ],
+    caption: 'USER & ADMIN DASHBOARDS',
+  },
+  {
+    number: '03',
+    title: 'SmartAssist',
+    description: 'A planned AI productivity concept for tasks, schedules, deadlines, and role-specific support.',
+    stack: ['AI API', 'Productivity'],
+    status: 'Concept / planned',
+    label: 'CONCEPT / PLANNED',
+    concept: true,
+    image: null,
+  },
 ];
 
 const credentials = [
@@ -298,10 +306,21 @@ function App() {
           <div className="project-list">
             {projects.map((project, index) => (
               <article className={`project-row reveal ${index % 2 ? 'project-row-reverse' : ''}`} key={project.title}>
-                <div className={`project-visual ${project.concept ? 'project-visual-concept' : ''}`} aria-label={`${project.title} visual placeholder`}>
+                <div className={`project-visual ${project.concept ? 'project-visual-concept' : ''} ${project.gallery ? 'project-visual-gallery' : ''}`} aria-label={`${project.title} preview`}>
                   <div className="project-window">
                     <div className="project-window-bar" aria-hidden="true"><i /><i /><i /><span>{project.title}</span></div>
-                    {project.image ? <img className="project-image" src={project.image} alt={`${project.title} project screenshot`} /> : (
+                    {project.gallery ? (
+                      <div className="project-gallery">
+                        {project.gallery.map((screen) => (
+                          <figure className="project-screen" key={screen.label}>
+                            <img src={screen.src} alt={`${project.title} ${screen.label}`} />
+                            <figcaption>{screen.label}</figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    ) : project.image ? (
+                      <img className="project-image" src={project.image} alt={`${project.title} project screenshot`} />
+                    ) : (
                       <div className="visual-placeholder" aria-hidden="true">
                         <span>{project.concept ? 'CONCEPT / EXPLORATION' : 'PROJECT VISUAL'}</span>
                         <strong>{project.title}</strong>
@@ -309,7 +328,7 @@ function App() {
                       </div>
                     )}
                   </div>
-                  <span className="visual-caption">{project.concept ? 'CONCEPT PRESENTATION' : 'SCREENSHOT READY'}</span>
+                  <span className="visual-caption">{project.caption || (project.concept ? 'CONCEPT PRESENTATION' : 'SCREENSHOT READY')}</span>
                 </div>
                 <div className="project-info">
                   <div className="project-top"><span>{project.number} / {project.label}</span>{project.status && <strong>{project.status}</strong>}</div>
@@ -322,34 +341,7 @@ function App() {
           </div>
         </section>
 
-        <section id="skills" className="section container skills-section">
-          <div className="section-intro reveal">
-            <p className="eyebrow">03 / CAPABILITIES</p>
-            <h2>Tools I use to build<br /><em>and experiment.</em></h2>
-            <p>A growing set of tools and technologies used to learn, build, and ship practical projects.</p>
-          </div>
-          <div className="skills-grid">
-            {skillGroups.map(([group, skills], index) => (
-              <div
-                className="skill-group reveal"
-                style={{ '--skill-delay': `${index * 65}ms` }}
-                key={group}
-              >
-                <span className="skill-number">{String(index + 1).padStart(2, '0')}</span>
-                <h3>{group}</h3>
-                <ul>
-                  {skills.map((skill) => (
-                    <li key={skill}>{skill}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <div className="strengths-bar reveal" aria-label="Personal strengths">
-            <span className="strengths-label">PERSONAL STRENGTHS</span>
-            <p>Teamwork, consistency, integrity, and willingness to learn.</p>
-          </div>
-        </section>
+        <SkillsSection />
 
         <section id="credentials" className="section container credentials-section">
           <div className="section-intro reveal">
