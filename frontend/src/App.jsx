@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import './App.css';
 import portrait from './assets/images/marnol-jay-tolo-suit.png';
 import CursorTrail from './components/CursorTrail';
+import ScrollControls from './components/ScrollControls';
 
 const projects = [
   { number: '01', title: 'TuloClicks', description: 'An event and conference management system built to simplify planning, coordination, and attendee workflows.', stack: ['React', 'Node.js'], github: 'https://github.com/Marnol20/TuloClicks', label: 'FEATURED PROJECT', featured: true, image: null },
@@ -396,6 +397,7 @@ function App() {
         </section>
       </main>
       <footer className="footer"><div className="container"><span className="brand-mark">MJT<span className="brand-dot">.</span></span><span>Built with purpose.</span><span>© {new Date().getFullYear()} Marnol Jay Tolo</span></div></footer>
+      <ScrollControls />
     </div>
   );
 }

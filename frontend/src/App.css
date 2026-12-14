@@ -545,3 +545,105 @@ section[id]{scroll-margin-top:84px}
   .credential-card,
   .credential-card:before{transition:none}
 }
+
+/* Custom floating Scroll Up / Scroll Down control */
+.scroll-controls{
+  position:fixed;
+  right:28px;
+  bottom:28px;
+  z-index:20;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  padding:8px 6px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:rgba(8,10,9,.82);
+  box-shadow:0 14px 36px rgba(0,0,0,.38),0 0 24px rgba(120,230,149,.06);
+  backdrop-filter:blur(14px);
+  opacity:0;
+  transform:translateY(12px);
+  pointer-events:none;
+  transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1),border-color .25s ease;
+}
+.app.is-ready .scroll-controls{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+.scroll-controls:hover{
+  border-color:rgba(124,227,139,.35);
+}
+.scroll-control-btn{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  padding:0;
+  border:1px solid transparent;
+  border-radius:50%;
+  background:transparent;
+  color:var(--muted);
+  font-size:.95rem;
+  line-height:1;
+  cursor:pointer;
+  transition:color .2s ease,background .2s ease,border-color .2s ease,transform .2s ease,opacity .2s ease;
+}
+.scroll-control-btn:hover:not(:disabled){
+  border-color:rgba(124,227,139,.35);
+  background:rgba(124,227,139,.09);
+  color:var(--green);
+}
+.scroll-control-btn:first-child:hover:not(:disabled){
+  transform:translateY(-2px);
+}
+.scroll-control-btn:last-child:hover:not(:disabled){
+  transform:translateY(2px);
+}
+.scroll-control-btn:focus-visible{
+  outline:none;
+  border-color:var(--green);
+  color:var(--green);
+}
+.scroll-control-btn:disabled{
+  opacity:.25;
+  cursor:default;
+}
+.scroll-progress-track{
+  position:relative;
+  width:2px;
+  height:38px;
+  overflow:hidden;
+  border-radius:999px;
+  background:rgba(255,255,255,.1);
+}
+.scroll-progress-fill{
+  position:absolute;
+  inset:0;
+  border-radius:999px;
+  background:var(--green);
+  box-shadow:0 0 10px rgba(124,227,139,.65);
+  transform-origin:top center;
+  transition:transform .12s linear;
+}
+@media(max-width:700px){
+  .scroll-controls{
+    right:14px;
+    bottom:16px;
+    gap:6px;
+    padding:6px 5px;
+  }
+  .scroll-control-btn{
+    width:30px;
+    height:30px;
+    font-size:.85rem;
+  }
+  .scroll-progress-track{height:28px}
+}
+@media(prefers-reduced-motion:reduce){
+  .scroll-controls,
+  .scroll-control-btn,
+  .scroll-progress-fill{transition:none}
+  .scroll-control-btn:hover:not(:disabled){transform:none}
+}
