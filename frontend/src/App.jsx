@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import './App.css';
-import portrait from './assets/images/marnol-jay-tolo-new.png';
+import portrait from './assets/images/marnol-jay-tolo-suit.png';
 import CursorTrail from './components/CursorTrail';
 
 const projects = [
@@ -381,7 +381,7 @@ function App() {
           <p className="contact-copy">I&apos;m an Information Technology student seeking an internship (OJT) opportunity where I can apply my technical training, adapt quickly to professional workflows, and contribute dependable work to daily operations.</p>
           <div className="internship-meta" aria-label="Internship availability details">
             <div><span>ROLE</span><strong>Information Technology Intern (OJT)</strong></div>
-            <div><span>LOCATION</span><strong>Liloan / Cebu, PH (On-site / Hybrid / Remote)</strong></div>
+            <div><span>LOCATION</span><strong>Cebu, PH (On-site / Hybrid)</strong></div>
             <div><span>AVAILABILITY</span><strong>Ready for Internship</strong></div>
           </div>
           <div className="contact-links">
