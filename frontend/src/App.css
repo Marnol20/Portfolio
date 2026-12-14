@@ -163,3 +163,10 @@ body.intro-active{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .hero-portrait img,.hero-portrait:hover img{transition:none;transform:none}
 }
+
+/* Interactive cursor trail canvas layer (strictly behind UI content) */
+.cursor-trail-canvas{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
+.app main,.app .footer{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){
+  .cursor-trail-canvas{display:none}
+}

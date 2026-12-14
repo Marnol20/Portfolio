@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import './App.css';
 import portrait from './assets/images/marnol-jay-tolo-new.png';
+import CursorTrail from './components/CursorTrail';
 
 const projects = [
   { number: '01', title: 'TuloClicks', description: 'An event and conference management system built to simplify planning, coordination, and attendee workflows.', stack: ['React', 'Node.js'], github: 'https://github.com/Marnol20/TuloClicks', label: 'FEATURED PROJECT', featured: true, image: null },
@@ -93,6 +94,7 @@ function App() {
           <span className="intro-caption">PORTFOLIO / 2026</span>
         </div>
       )}
+      <CursorTrail />
       <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
         <nav className="nav container" aria-label="Primary navigation">
           <a className="brand" href="#home" onClick={closeMenu} aria-label="MJT home"><span className="brand-mark">MJT</span><span className="brand-dot">.</span></a>
