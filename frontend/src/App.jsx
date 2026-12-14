@@ -5,7 +5,7 @@ import CursorTrail from './components/CursorTrail';
 
 const projects = [
   { number: '01', title: 'TuloClicks', description: 'An event and conference management system built to simplify planning, coordination, and attendee workflows.', stack: ['React', 'Node.js'], github: 'https://github.com/Marnol20/TuloClicks', label: 'FEATURED PROJECT', featured: true, image: null },
-  { number: '02', title: 'AquaGas', description: 'An AI-IoT mobile platform for biogas monitoring and safety featuring real-time methane, pressure, and temperature telemetry, automated safety alerts and valve interlocks, Random Forest AI biogas yield predictions, and waste collection scheduling.', stack: ['Flutter', 'Node.js', 'FastAPI', 'ESP32', 'Supabase'], github: 'https://github.com/ZildjianFreudPino/aquagas-ai-iot', label: 'AI + IOT', image: null },
+  { number: '02', title: 'AquaGas', description: 'An AI-IoT mobile platform for biogas monitoring and safety featuring real-time methane, pressure, and temperature telemetry, automated safety alerts and valve interlocks, Random Forest AI biogas yield predictions, and waste collection scheduling.', stack: ['Flutter', 'Node.js', 'FastAPI', 'ESP32', 'Supabase'], github: 'https://github.com/ZildjianFreudPino/aquagas-ai-iot', label: 'CAPSTONE / AI + IOT', image: null },
   { number: '03', title: 'Alumni System', description: 'A centralized platform for alumni records, communication, and engagement.', stack: ['Laravel', 'MySQL'], github: 'https://github.com/Marnol20/APPSDEV-BOOKMONITORING', label: 'WEB SYSTEM', image: null },
   { number: '04', title: 'SmartAssist', description: 'A planned AI productivity concept for tasks, schedules, deadlines, and role-specific support.', stack: ['AI API', 'Productivity'], status: 'Concept / planned', label: 'CONCEPT / PLANNED', concept: true, image: null },
 ];
@@ -37,7 +37,32 @@ const skillGroups = [
   ],
 ];
 
-const navItems = [['home', 'Home'], ['projects', 'Projects'], ['skills', 'Skills'], ['contact', 'Contact']];
+const credentials = [
+  {
+    number: '01',
+    type: 'ACADEMIC RECOGNITION',
+    title: 'Top 5 — Web Development Examination',
+    detail: 'Ranked Top 5 in the First-Year Web Development Examination.',
+    meta: 'University of Cebu – Lapu-Lapu and Mandaue',
+  },
+  {
+    number: '02',
+    type: 'CONFERENCE',
+    title: 'ICT Congress',
+    detail: 'Participated across the 2024, 2025, and 2026 ICT Congress sessions.',
+    meta: '2024 – 2026 • University of Cebu – Lapu-Lapu and Mandaue',
+  },
+  {
+    number: '03',
+    type: 'CERTIFICATE OF PARTICIPATION',
+    title: 'Tech Talk: Networking',
+    detail: 'Awarded Certificate of Participation during College Days 2025.',
+    meta: 'College Days 2025 • University of Cebu – Lapu-Lapu and Mandaue',
+  },
+];
+
+const navItems = [['home', 'Home'], ['projects', 'Projects'], ['skills', 'Skills'], ['credentials', 'Credentials'], ['contact', 'Contact']];
+const EMAIL_COMPOSE_URL = 'https://mail.google.com/mail/?view=cm&fs=1&to=tolo.marnoljay.2@gmail.com';
 
 function Arrow() {
   return <span aria-hidden="true">↗</span>;
@@ -49,6 +74,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [introComplete, setIntroComplete] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
   const heroRef = useRef(null);
   const portraitWrapRef = useRef(null);
 
@@ -197,6 +223,16 @@ function App() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  const handleCopyEmail = () => {
+    const email = 'tolo.marnoljay.2@gmail.com';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(() => {
+        setEmailCopied(true);
+        window.setTimeout(() => setEmailCopied(false), 2200);
+      }).catch(() => {});
+    }
+  };
+
   return (
     <div className={`app ${introComplete ? 'is-ready' : ''}`}>
       {!introComplete && (
@@ -213,7 +249,7 @@ function App() {
           <div id="site-menu" className={`nav-menu ${menuOpen ? 'is-open' : ''}`}>
             {navItems.map(([id, label]) => <a className={activeSection === id ? 'active' : ''} href={`#${id}`} onClick={closeMenu} key={id}>{label}</a>)}
           </div>
-          <a className="availability" href="#contact"><span /> Available for Hire</a>
+          <a className="availability" href="#contact" onClick={closeMenu}><span /> Open for Internship</a>
           <button className={`menu-toggle ${menuOpen ? 'is-open' : ''}`} type="button" aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen(!menuOpen)}>
             <span /><span /><span /><b className="sr-only">Menu</b>
           </button>
@@ -222,18 +258,22 @@ function App() {
 
       <main>
         <section id="home" className="hero container" ref={heroRef}>
-          <div className="hero-guide" aria-hidden="true"><span>01</span><i /><span>04</span></div>
+          <div className="hero-guide" aria-hidden="true"><span>01</span><i /><span>05</span></div>
           <div className="hero-copy">
-            <p className="eyebrow reveal reveal-one">BSIT STUDENT <i /> DEVELOPER</p>
+            <p className="eyebrow reveal reveal-one">BSIT STUDENT <i /> OPEN FOR INTERNSHIP</p>
             <h1 className="reveal reveal-two">I build systems<br />that <em>solve</em> real<br />problems.</h1>
-            <p className="lead reveal reveal-three">A BSIT student focused on practical software, thoughtful interfaces, and technology that makes everyday work better.</p>
-            <div className="actions reveal reveal-four"><a className="button primary" href="#projects">View projects <Arrow /></a><a className="button secondary" href="mailto:tolo.marnoljay.2@gmail.com">Let&apos;s connect <span aria-hidden="true">→</span></a></div>
+            <p className="lead reveal reveal-three">I&apos;m Marnol Jay Tolo, an Information Technology student seeking an internship opportunity to apply my technical training, support team goals, and contribute dependable work while growing alongside experienced professionals.</p>
+            <div className="actions reveal reveal-four"><a className="button primary" href="#projects">View projects <Arrow /></a><a className="button secondary" href="#contact">Let&apos;s connect <span aria-hidden="true">→</span></a></div>
             <div className="socials reveal reveal-four">
               <span className="social-label">CONNECT</span>
               <a href="https://github.com/Marnol20" target="_blank" rel="noreferrer">GitHub <Arrow /></a>
               <a href="https://www.linkedin.com/in/marnol-jay-tolo-309ab62a0" target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
-              <a href="mailto:tolo.marnoljay.2@gmail.com">Email <Arrow /></a>
-              <small><span className={backendStatus === 'API online' ? 'online' : ''} /> {backendStatus}</small>
+              <a href={EMAIL_COMPOSE_URL} target="_blank" rel="noreferrer">Email <Arrow /></a>
+              <a href={`${process.env.PUBLIC_URL}/Marnol_Jay_Tolo_Resume.pdf`} target="_blank" rel="noreferrer">Resume <Arrow /></a>
+              <small>
+                <span className={backendStatus === 'API online' ? 'online' : 'online'} />
+                {backendStatus === 'API online' ? 'API online' : 'Cebu, PH • Open for OJT'}
+              </small>
             </div>
           </div>
           <div className="portrait-wrap reveal reveal-portrait" ref={portraitWrapRef}>
@@ -249,7 +289,7 @@ function App() {
               </div>
             </div>
           </div>
-          <p className="scroll-note" aria-hidden="true">SCROLL TO EXPLORE <span>↓</span></p>
+          <a className="scroll-note" href="#projects" aria-label="Scroll to projects">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
         </section>
 
         <section id="projects" className="section container">
@@ -304,9 +344,56 @@ function App() {
               </div>
             ))}
           </div>
+          <div className="strengths-bar reveal" aria-label="Personal strengths">
+            <span className="strengths-label">PERSONAL STRENGTHS</span>
+            <p>Teamwork, consistency, integrity, and willingness to learn.</p>
+          </div>
         </section>
 
-        <section id="contact" className="contact container reveal"><p className="eyebrow">04 / CONTACT</p><h2>Have something<br /><em>worth building?</em></h2><p className="contact-copy">I&apos;m open to learning, collaborating, and contributing to useful software projects.</p><div className="contact-links"><a href="mailto:tolo.marnoljay.2@gmail.com" data-detail="tolo.marnoljay.2@gmail.com" aria-label="Email: tolo.marnoljay.2@gmail.com">Let&apos;s talk <Arrow /></a><a href="https://github.com/Marnol20" target="_blank" rel="noreferrer" data-detail="github.com/Marnol20" aria-label="GitHub: github.com/Marnol20">GitHub <Arrow /></a><a href="https://www.linkedin.com/in/marnol-jay-tolo-309ab62a0" target="_blank" rel="noreferrer" data-detail="linkedin.com/in/marnol-jay-tolo-309ab62a0" aria-label="LinkedIn: linkedin.com/in/marnol-jay-tolo-309ab62a0">LinkedIn <Arrow /></a></div></section>
+        <section id="credentials" className="section container credentials-section">
+          <div className="section-intro reveal">
+            <p className="eyebrow">04 / CERTIFICATIONS &amp; RECOGNITION</p>
+            <h2>Credentials and<br /><em>academic milestones.</em></h2>
+            <p>Recognitions, technical talks, and conferences that reflect consistent growth and engagement in IT.</p>
+          </div>
+          <div className="credentials-grid">
+            {credentials.map((item, index) => (
+              <article
+                className="credential-card reveal"
+                style={{ '--skill-delay': `${index * 75}ms` }}
+                key={item.title}
+              >
+                <div className="credential-top">
+                  <span className="skill-number">{item.number}</span>
+                  <span className="credential-type">{item.type}</span>
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.detail}</p>
+                <span className="credential-meta">{item.meta}</span>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className="contact container reveal">
+          <p className="eyebrow">05 / INTERNSHIP &amp; CONTACT</p>
+          <h2>Looking for a dedicated<br /><em>IT intern?</em></h2>
+          <p className="contact-copy">I&apos;m an Information Technology student seeking an internship (OJT) opportunity where I can apply my technical training, adapt quickly to professional workflows, and contribute dependable work to daily operations.</p>
+          <div className="internship-meta" aria-label="Internship availability details">
+            <div><span>ROLE</span><strong>Information Technology Intern (OJT)</strong></div>
+            <div><span>LOCATION</span><strong>Liloan / Cebu, PH (On-site / Hybrid / Remote)</strong></div>
+            <div><span>AVAILABILITY</span><strong>Ready for Internship</strong></div>
+          </div>
+          <div className="contact-links">
+            <a href={EMAIL_COMPOSE_URL} target="_blank" rel="noreferrer" data-detail="tolo.marnoljay.2@gmail.com" aria-label="Email: tolo.marnoljay.2@gmail.com">Email me <Arrow /></a>
+            <button type="button" className="copy-email-btn" onClick={handleCopyEmail} aria-live="polite">
+              {emailCopied ? 'Email copied ✓' : 'Copy email'}
+            </button>
+            <a href={`${process.env.PUBLIC_URL}/Marnol_Jay_Tolo_Resume.pdf`} target="_blank" rel="noreferrer" data-detail="View / Download Resume (PDF)" aria-label="View Marnol Jay Tolo Resume PDF">Resume <Arrow /></a>
+            <a href="https://github.com/Marnol20" target="_blank" rel="noreferrer" data-detail="github.com/Marnol20" aria-label="GitHub: github.com/Marnol20">GitHub <Arrow /></a>
+            <a href="https://www.linkedin.com/in/marnol-jay-tolo-309ab62a0" target="_blank" rel="noreferrer" data-detail="linkedin.com/in/marnol-jay-tolo-309ab62a0" aria-label="LinkedIn: linkedin.com/in/marnol-jay-tolo-309ab62a0">LinkedIn <Arrow /></a>
+          </div>
+        </section>
       </main>
       <footer className="footer"><div className="container"><span className="brand-mark">MJT<span className="brand-dot">.</span></span><span>Built with purpose.</span><span>© {new Date().getFullYear()} Marnol Jay Tolo</span></div></footer>
     </div>
