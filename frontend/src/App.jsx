@@ -23,8 +23,8 @@ const projects = [
   {
     number: '02',
     title: 'AquaGas',
-    description: 'An AI-IoT mobile platform for biogas monitoring and safety featuring real-time methane, pressure, and temperature telemetry, automated safety alerts and valve interlocks, Random Forest AI biogas yield predictions, and waste collection scheduling.',
-    stack: ['Flutter', 'Node.js', 'FastAPI', 'ESP32', 'Supabase'],
+    description: 'AI-IoT Flutter mobile app for real-time biogas digester monitoring, leak alerts, valve safety interlocks, and waste-to-gas yield prediction in Lapu-Lapu City.',
+    stack: ['Flutter', 'Dart', 'PostgreSQL', 'Supabase', 'ESP32 IoT', 'AI Prediction'],
     github: 'https://github.com/ZildjianFreudPino/aquagas-ai-iot',
     label: 'CAPSTONE / AI + IOT',
     image: null,
@@ -71,7 +71,9 @@ const credentials = [
 ];
 
 const navItems = [['home', 'Home'], ['projects', 'Projects'], ['skills', 'Skills'], ['credentials', 'Credentials'], ['contact', 'Contact']];
-const EMAIL_COMPOSE_URL = 'https://mail.google.com/mail/?view=cm&fs=1&to=tolo.marnoljay.2@gmail.com';
+const EMAIL_ADDRESS = 'tolo.marnoljay.2@gmail.com';
+const EMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL_ADDRESS}`;
+const EMAIL_MAILTO_URL = `mailto:${EMAIL_ADDRESS}`;
 
 function Arrow() {
   return <span aria-hidden="true">↗</span>;
@@ -84,8 +86,11 @@ function App() {
   const [scrolled, setScrolled] = useState(false);
   const [introComplete, setIntroComplete] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
+  const [isMobilePointer, setIsMobilePointer] = useState(false);
+  const headerRef = useRef(null);
   const heroRef = useRef(null);
   const portraitWrapRef = useRef(null);
+  const copyTimerRef = useRef(null);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -232,15 +237,86 @@ function App() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  const handleCopyEmail = () => {
-    const email = 'tolo.marnoljay.2@gmail.com';
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(email).then(() => {
-        setEmailCopied(true);
-        window.setTimeout(() => setEmailCopied(false), 2200);
-      }).catch(() => {});
+  useEffect(() => {
+    const query = window.matchMedia('(pointer: coarse), (max-width: 768px)');
+    const syncPointer = () => setIsMobilePointer(query.matches);
+    syncPointer();
+    if (typeof query.addEventListener === 'function') {
+      query.addEventListener('change', syncPointer);
+      return () => query.removeEventListener('change', syncPointer);
+    }
+    return undefined;
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    const handleOutsideClick = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    };
+    const handleResize = () => {
+      if (window.innerWidth > 700) setMenuOpen(false);
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handleOutsideClick);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handleOutsideClick);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [menuOpen]);
+
+  useEffect(() => () => {
+    if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+  }, []);
+
+  const markCopied = () => {
+    setEmailCopied(true);
+    if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => setEmailCopied(false), 2400);
+  };
+
+  const fallbackCopy = (text) => {
+    try {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-9999px';
+      textarea.style.left = '-9999px';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      textarea.setSelectionRange(0, text.length);
+      const copied = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      if (copied) markCopied();
+    } catch (_err) {
+      // Ignore if clipboard is blocked by host webview
     }
   };
+
+  const handleCopyEmail = () => {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard
+        .writeText(EMAIL_ADDRESS)
+        .then(markCopied)
+        .catch(() => fallbackCopy(EMAIL_ADDRESS));
+    } else {
+      fallbackCopy(EMAIL_ADDRESS);
+    }
+  };
+
+  const emailHref = isMobilePointer ? EMAIL_MAILTO_URL : EMAIL_COMPOSE_URL;
+  const emailLinkProps = isMobilePointer ? {} : { target: '_blank', rel: 'noreferrer' };
 
   return (
     <div className={`app ${introComplete ? 'is-ready' : ''}`}>
@@ -252,11 +328,12 @@ function App() {
         </div>
       )}
       <CursorTrail />
-      <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+      <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`} ref={headerRef}>
         <nav className="nav container" aria-label="Primary navigation">
           <a className="brand" href="#home" onClick={closeMenu} aria-label="MJT home"><span className="brand-mark">MJT</span><span className="brand-dot">.</span></a>
           <div id="site-menu" className={`nav-menu ${menuOpen ? 'is-open' : ''}`}>
             {navItems.map(([id, label]) => <a className={activeSection === id ? 'active' : ''} href={`#${id}`} onClick={closeMenu} key={id}>{label}</a>)}
+            <a className="nav-menu-status" href="#contact" onClick={closeMenu}><span aria-hidden="true" /> Open for Internship</a>
           </div>
           <a className="availability" href="#contact" onClick={closeMenu}><span /> Open for Internship</a>
           <button className={`menu-toggle ${menuOpen ? 'is-open' : ''}`} type="button" aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen(!menuOpen)}>
@@ -277,7 +354,7 @@ function App() {
               <span className="social-label">CONNECT</span>
               <a href="https://github.com/Marnol20" target="_blank" rel="noreferrer">GitHub <Arrow /></a>
               <a href="https://www.linkedin.com/in/marnol-jay-tolo-309ab62a0" target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
-              <a href={EMAIL_COMPOSE_URL} target="_blank" rel="noreferrer">Email <Arrow /></a>
+              <a href={emailHref} {...emailLinkProps}>Email <Arrow /></a>
               <a href={`${process.env.PUBLIC_URL}/Marnol_Jay_Tolo_Resume.pdf`} target="_blank" rel="noreferrer">Resume <Arrow /></a>
               <small>
                 <span className={backendStatus === 'API online' ? 'online' : 'online'} />
@@ -378,7 +455,7 @@ function App() {
             <div><span>AVAILABILITY</span><strong>Ready for Internship</strong></div>
           </div>
           <div className="contact-links">
-            <a href={EMAIL_COMPOSE_URL} target="_blank" rel="noreferrer" data-detail="tolo.marnoljay.2@gmail.com" aria-label="Email: tolo.marnoljay.2@gmail.com">Email me <Arrow /></a>
+            <a href={emailHref} {...emailLinkProps} data-detail="tolo.marnoljay.2@gmail.com" aria-label="Email: tolo.marnoljay.2@gmail.com">Email me <Arrow /></a>
             <button type="button" className="copy-email-btn" onClick={handleCopyEmail} aria-live="polite">
               {emailCopied ? 'Email copied ✓' : 'Copy email'}
             </button>

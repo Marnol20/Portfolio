@@ -35,12 +35,14 @@ export default function ScrollControls() {
   const getScrollBehavior = () =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
-  const getSectionOffsets = () =>
-    SECTION_IDS.map((id) => {
+  const getSectionOffsets = () => {
+    const headerOffset = window.innerWidth <= 700 ? 68 : 84;
+    return SECTION_IDS.map((id) => {
       const el = document.getElementById(id);
       if (!el) return null;
-      return Math.max(0, el.getBoundingClientRect().top + window.scrollY - 84);
+      return Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerOffset);
     }).filter((offset) => offset !== null);
+  };
 
   const handleScrollUp = () => {
     const behavior = getScrollBehavior();

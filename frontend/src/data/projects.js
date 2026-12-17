@@ -2,9 +2,9 @@ const projects = [
   {
     id: '1',
     title: 'AquaGas',
-    description: 'An AI-IoT mobile platform for biogas monitoring and safety featuring real-time methane, pressure, and temperature telemetry, automated safety alerts and valve interlocks, Random Forest AI biogas yield predictions, and waste collection scheduling.',
+    description: 'AI-IoT Flutter mobile app for real-time biogas digester monitoring, leak alerts, valve safety interlocks, and waste-to-gas yield prediction in Lapu-Lapu City.',
     link: 'https://github.com/ZildjianFreudPino/aquagas-ai-iot',
-    tech: ['Flutter', 'Node.js', 'FastAPI', 'ESP32', 'Supabase']
+    tech: ['Flutter', 'Dart', 'PostgreSQL', 'Supabase', 'ESP32 IoT', 'AI Prediction']
   },
   {
     id: '2',
