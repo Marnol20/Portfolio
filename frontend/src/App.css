@@ -649,13 +649,25 @@ section[id]{scroll-margin-top:84px}
 }
 
 /* Dual mobile dashboard showcase inside project card */
+.project-visual-gallery{
+  min-height:auto;
+  padding:24px 24px 48px;
+}
+.project-visual-gallery .project-window{
+  width:100%;
+  height:auto;
+  min-height:0;
+}
+.project-visual-gallery .visual-caption{
+  right:24px;
+  bottom:15px;
+}
 .project-gallery{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:18px;
   align-items:center;
-  height:calc(100% - 32px);
-  padding:20px 22px 24px;
+  padding:20px 22px 22px;
   background:radial-gradient(circle at 50% 45%,rgba(124,227,139,.08),transparent 70%);
 }
 .project-screen{
@@ -667,10 +679,11 @@ section[id]{scroll-margin-top:84px}
 }
 .project-screen img{
   display:block;
-  width:100%;
-  max-height:330px;
+  width:auto;
+  max-width:100%;
+  max-height:310px;
   object-fit:contain;
-  border:1px solid rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.14);
   border-radius:12px;
   background:#0b0f0d;
   box-shadow:0 14px 32px rgba(0,0,0,.42);
@@ -914,7 +927,8 @@ section[id]{scroll-margin-top:84px}
 
   /* Projects mobile polish */
   .project-visual{padding:16px}
-  .project-visual-gallery{min-height:auto;padding:14px 12px 34px}
+  .project-visual-gallery{min-height:auto;padding:14px 12px 42px}
+  .project-visual-gallery .visual-caption{right:14px;bottom:13px}
   .project-visual-gallery .project-window{width:100%;height:auto;min-height:0}
   .project-visual-gallery .project-gallery{height:auto;padding:12px 10px 14px}
   .project-bottom a{display:inline-flex;align-items:center;min-height:42px;padding:6px 0}
