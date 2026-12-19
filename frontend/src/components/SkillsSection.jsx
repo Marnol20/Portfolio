@@ -7,14 +7,14 @@ const SKILL_CATEGORIES = [
     shortLabel: 'Frontend',
     title: 'Frontend Development',
     skills: [
-      { name: 'HTML', icon: 'html', accent: '#f97316' },
-      { name: 'CSS', icon: 'css', accent: '#38bdf8' },
-      { name: 'JavaScript', icon: 'js', accent: '#facc15' },
-      { name: 'React', icon: 'react', accent: '#38bdf8' },
-      { name: 'Figma', icon: 'figma', accent: '#c084fc' },
-      { name: 'Bootstrap', icon: 'bootstrap', accent: '#a78bfa' },
-      { name: 'Tailwind CSS', icon: 'tailwind', accent: '#2dd4bf' },
-      { name: 'Responsive Web Design', icon: 'responsive', accent: '#78e695' },
+      { name: 'HTML', icon: 'html', accent: '#f97316', description: 'Semantic markup language used to structure accessible, well-organized web pages and applications.' },
+      { name: 'CSS', icon: 'css', accent: '#38bdf8', description: 'Stylesheet language for crafting layouts, typography, responsive grids, and smooth visual animations.' },
+      { name: 'JavaScript', icon: 'js', accent: '#facc15', description: 'Core web programming language for interactive UI logic, DOM manipulation, and asynchronous API calls.' },
+      { name: 'React', icon: 'react', accent: '#38bdf8', description: 'Component-based library for building modular, reactive single-page web applications.' },
+      { name: 'Figma', icon: 'figma', accent: '#c084fc', description: 'Collaborative UI/UX design tool for wireframing, prototyping, and building interface layouts.' },
+      { name: 'Bootstrap', icon: 'bootstrap', accent: '#a78bfa', description: 'Responsive CSS component framework for rapidly building consistent, mobile-ready web interfaces.' },
+      { name: 'Tailwind CSS', icon: 'tailwind', accent: '#2dd4bf', description: 'Utility-first CSS framework for styling custom, responsive interfaces directly in markup.' },
+      { name: 'Responsive Web Design', icon: 'responsive', accent: '#78e695', description: 'Designing fluid layouts and touch-friendly interfaces that adapt cleanly across desktop, tablet, and mobile.' },
     ],
   },
   {
@@ -23,12 +23,12 @@ const SKILL_CATEGORIES = [
     shortLabel: 'Backend',
     title: 'Backend Development',
     skills: [
-      { name: 'Node.js', icon: 'node', accent: '#78e695' },
-      { name: 'PHP', icon: 'php', accent: '#818cf8' },
-      { name: 'Laravel', icon: 'laravel', accent: '#f87171' },
-      { name: 'C#', icon: 'csharp', accent: '#a78bfa' },
-      { name: 'Java', icon: 'java', accent: '#fb923c' },
-      { name: 'Python', icon: 'python', accent: '#facc15' },
+      { name: 'Node.js', icon: 'node', accent: '#78e695', description: 'JavaScript runtime for building fast server-side APIs, real-time services, and backend workflows.' },
+      { name: 'PHP', icon: 'php', accent: '#818cf8', description: 'Server-side scripting language used to power dynamic web applications and database-driven systems.' },
+      { name: 'Laravel', icon: 'laravel', accent: '#f87171', description: 'PHP web framework with MVC architecture, routing, authentication, and Eloquent ORM.' },
+      { name: 'C#', icon: 'csharp', accent: '#a78bfa', description: 'Object-oriented language for building structured desktop, web, and enterprise .NET applications.' },
+      { name: 'Java', icon: 'java', accent: '#fb923c', description: 'Strongly typed, object-oriented programming language used for scalable software and academic systems.' },
+      { name: 'Python', icon: 'python', accent: '#facc15', description: 'Versatile language used for backend APIs, automation scripts, data processing, and AI services.' },
     ],
   },
   {
@@ -37,14 +37,14 @@ const SKILL_CATEGORIES = [
     shortLabel: 'Database',
     title: 'Database Management',
     skills: [
-      { name: 'MySQL', icon: 'database', accent: '#38bdf8' },
-      { name: 'PostgreSQL', icon: 'postgres', accent: '#60a5fa' },
-      { name: 'MS Access', icon: 'database', accent: '#f43f5e' },
-      { name: 'SQL Server Management Studio 22', icon: 'database', accent: '#f59e0b' },
-      { name: 'Database Design', icon: 'schema', accent: '#78e695' },
-      { name: 'Database Normalization', icon: 'layers', accent: '#34d399' },
-      { name: 'SQL Query Optimization', icon: 'bolt', accent: '#78e695' },
-      { name: 'Supabase', icon: 'supabase', accent: '#3ecf8e' },
+      { name: 'MySQL', icon: 'database', accent: '#38bdf8', description: 'Relational database management system for structured data storage, queries, and web app backends.' },
+      { name: 'PostgreSQL', icon: 'postgres', accent: '#60a5fa', description: 'Advanced open-source relational database known for reliability, complex queries, and data integrity.' },
+      { name: 'MS Access', icon: 'database', accent: '#f43f5e', description: 'Microsoft desktop relational database tool for tables, queries, forms, and small-scale records.' },
+      { name: 'SQL Server Management Studio 22', icon: 'database', accent: '#f59e0b', description: 'Microsoft environment for administering SQL Server databases, designing schemas, and running T-SQL queries.' },
+      { name: 'Database Design', icon: 'schema', accent: '#78e695', description: 'Modeling entities, relationships, keys, and ERD schemas to represent real-world systems cleanly.' },
+      { name: 'Database Normalization', icon: 'layers', accent: '#34d399', description: 'Structuring tables (1NF–3NF) to reduce redundancy and keep relational data consistent.' },
+      { name: 'SQL Query Optimization', icon: 'bolt', accent: '#78e695', description: 'Writing efficient joins, filters, and indexes to keep database queries fast and responsive.' },
+      { name: 'Supabase', icon: 'supabase', accent: '#3ecf8e', description: 'Open-source Postgres platform providing hosted databases, authentication, and real-time APIs.' },
     ],
   },
   {
@@ -53,16 +53,16 @@ const SKILL_CATEGORIES = [
     shortLabel: 'Tools',
     title: 'Tools & Development',
     skills: [
-      { name: 'GitHub', icon: 'github', accent: '#e2e8f0' },
-      { name: 'Git', icon: 'git', accent: '#fb923c' },
-      { name: 'Visual Studio Code', icon: 'code', accent: '#38bdf8' },
-      { name: 'Visual Studio', icon: 'ide', accent: '#a78bfa' },
-      { name: 'Postman', icon: 'postman', accent: '#fb923c' },
-      { name: 'Docker', icon: 'docker', accent: '#38bdf8' },
-      { name: 'XAMPP', icon: 'server', accent: '#fb923c' },
-      { name: 'phpMyAdmin', icon: 'table', accent: '#60a5fa' },
-      { name: 'Linux / Ubuntu', icon: 'terminal', accent: '#f97316' },
-      { name: 'Cisco Packet Tracer', icon: 'network', accent: '#38bdf8' },
+      { name: 'GitHub', icon: 'github', accent: '#e2e8f0', description: 'Cloud platform for hosting repositories, collaborating via pull requests, and tracking project history.' },
+      { name: 'Git', icon: 'git', accent: '#fb923c', description: 'Distributed version control system for branching, committing, and managing source code safely.' },
+      { name: 'Visual Studio Code', icon: 'code', accent: '#38bdf8', description: 'Lightweight code editor used daily for web, backend, and scripting development.' },
+      { name: 'Visual Studio', icon: 'ide', accent: '#a78bfa', description: 'Full-featured Microsoft IDE for C#, .NET development, debugging, and database tooling.' },
+      { name: 'Postman', icon: 'postman', accent: '#fb923c', description: 'API testing client for sending HTTP requests, inspecting responses, and verifying backend endpoints.' },
+      { name: 'Docker', icon: 'docker', accent: '#38bdf8', description: 'Containerization platform for packaging apps and dependencies into consistent, portable environments.' },
+      { name: 'XAMPP', icon: 'server', accent: '#fb923c', description: 'Local Apache, MySQL, and PHP stack for developing and testing server-side web projects.' },
+      { name: 'phpMyAdmin', icon: 'table', accent: '#60a5fa', description: 'Web-based administration tool for inspecting MySQL tables, running SQL queries, and managing backups.' },
+      { name: 'Linux / Ubuntu', icon: 'terminal', accent: '#f97316', description: 'Command-line environment and operating system for development, scripting, and server workflows.' },
+      { name: 'Cisco Packet Tracer', icon: 'network', accent: '#38bdf8', description: 'Network simulation tool for designing, configuring, and troubleshooting routing and switching topologies.' },
     ],
   },
   {
@@ -71,8 +71,8 @@ const SKILL_CATEGORIES = [
     shortLabel: 'Cloud',
     title: 'Cloud & Deployment',
     skills: [
-      { name: 'Railway', icon: 'railway', accent: '#c084fc' },
-      { name: 'Vercel', icon: 'vercel', accent: '#f4f7f5' },
+      { name: 'Railway', icon: 'railway', accent: '#c084fc', description: 'Cloud hosting platform for deploying backend APIs, services, and databases with minimal setup.' },
+      { name: 'Vercel', icon: 'vercel', accent: '#f4f7f5', description: 'Frontend cloud platform for fast CI/CD Git deployments, custom domains, and global edge delivery.' },
     ],
   },
   {
@@ -81,13 +81,13 @@ const SKILL_CATEGORIES = [
     shortLabel: 'IoT & AI',
     title: 'IoT & Artificial Intelligence',
     skills: [
-      { name: 'Internet of Things (IoT)', icon: 'iot', accent: '#78e695' },
-      { name: 'Artificial Intelligence (AI)', icon: 'ai', accent: '#34d399' },
-      { name: 'ESP32', icon: 'chip', accent: '#78e695' },
-      { name: 'Arduino IDE', icon: 'arduino', accent: '#2dd4bf' },
-      { name: 'HTTP Communication', icon: 'globe', accent: '#38bdf8' },
-      { name: 'Sensor Integration', icon: 'sensor', accent: '#78e695' },
-      { name: 'IoT System Integration', icon: 'workflow', accent: '#34d399' },
+      { name: 'Internet of Things (IoT)', icon: 'iot', accent: '#78e695', description: 'Connecting physical sensors and actuators to software dashboards for real-time monitoring and control.' },
+      { name: 'Artificial Intelligence (AI)', icon: 'ai', accent: '#34d399', description: 'Applying machine learning models and AI APIs to generate predictions, alerts, and smart workflows.' },
+      { name: 'ESP32', icon: 'chip', accent: '#78e695', description: 'Wi-Fi and Bluetooth microcontroller used to read sensor telemetry and control IoT hardware nodes.' },
+      { name: 'Arduino IDE', icon: 'arduino', accent: '#2dd4bf', description: 'Development environment for writing, compiling, and flashing C/C++ firmware onto microcontrollers.' },
+      { name: 'HTTP Communication', icon: 'globe', accent: '#38bdf8', description: 'RESTful request-response data exchange between IoT devices, backend APIs, and client apps.' },
+      { name: 'Sensor Integration', icon: 'sensor', accent: '#78e695', description: 'Wiring and calibrating gas, pressure, and temperature sensors to capture accurate physical readings.' },
+      { name: 'IoT System Integration', icon: 'workflow', accent: '#34d399', description: 'Connecting embedded hardware, API gateways, databases, and mobile apps into one end-to-end system.' },
     ],
   },
 ];
@@ -383,11 +383,16 @@ function TechIcon({ type }) {
 
 export default function SkillsSection() {
   const [activeFilter, setActiveFilter] = useState('all');
+  const [openSkill, setOpenSkill] = useState(null);
 
   const visibleCategories =
     activeFilter === 'all'
       ? SKILL_CATEGORIES
       : SKILL_CATEGORIES.filter((cat) => cat.id === activeFilter);
+
+  const toggleSkill = (name) => {
+    setOpenSkill((current) => (current === name ? null : name));
+  };
 
   return (
     <section id="skills" className="section container skills-section">
@@ -436,18 +441,29 @@ export default function SkillsSection() {
               <span className="skills-category-count">{category.skills.length} tools</span>
             </div>
             <div className="skill-cards-grid">
-              {category.skills.map((skill) => (
-                <div
-                  className="skill-card"
-                  style={{ '--skill-accent': skill.accent }}
-                  key={skill.name}
-                >
-                  <span className="skill-card-icon">
-                    <TechIcon type={skill.icon} />
-                  </span>
-                  <span className="skill-card-name">{skill.name}</span>
-                </div>
-              ))}
+              {category.skills.map((skill) => {
+                const isOpen = openSkill === skill.name;
+                return (
+                  <button
+                    type="button"
+                    className={`skill-card ${isOpen ? 'is-open' : ''}`}
+                    style={{ '--skill-accent': skill.accent }}
+                    onClick={() => toggleSkill(skill.name)}
+                    onBlur={() => setOpenSkill((current) => (current === skill.name ? null : current))}
+                    aria-expanded={isOpen}
+                    key={skill.name}
+                  >
+                    <span className="skill-card-icon">
+                      <TechIcon type={skill.icon} />
+                    </span>
+                    <span className="skill-card-name">{skill.name}</span>
+                    <span className="skill-tooltip" role="tooltip">
+                      <strong>{skill.name}</strong>
+                      <span>{skill.description}</span>
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         ))}
