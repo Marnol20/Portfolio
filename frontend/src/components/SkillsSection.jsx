@@ -39,6 +39,8 @@ const SKILL_CATEGORIES = [
     skills: [
       { name: 'MySQL', icon: 'database', accent: '#38bdf8' },
       { name: 'PostgreSQL', icon: 'postgres', accent: '#60a5fa' },
+      { name: 'MS Access', icon: 'database', accent: '#f43f5e' },
+      { name: 'SQL Server Management Studio 22', icon: 'database', accent: '#f59e0b' },
       { name: 'Database Design', icon: 'schema', accent: '#78e695' },
       { name: 'Database Normalization', icon: 'layers', accent: '#34d399' },
       { name: 'SQL Query Optimization', icon: 'bolt', accent: '#78e695' },
