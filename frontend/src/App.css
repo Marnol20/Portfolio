@@ -430,7 +430,7 @@ section[id]{scroll-margin-top:84px}
 /* Personal strengths bar below capabilities grid */
 .strengths-bar{
   display:flex;
-  align-items:baseline;
+  align-items:center;
   justify-content:space-between;
   gap:24px;
   padding:24px 30px;
@@ -443,17 +443,59 @@ section[id]{scroll-margin-top:84px}
   font:700 .66rem ui-monospace,SFMono-Regular,monospace;
   letter-spacing:.16em;
 }
-.strengths-bar p{
-  margin:0;
+.strengths-list{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:10px;
+}
+.strength-chip{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  padding:8px 13px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:rgba(16,20,17,.72);
   color:var(--text);
-  font-size:.92rem;
-  line-height:1.6;
+  font-size:.82rem;
+  font-weight:500;
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:border-color .22s ease,background .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+.strength-chip:hover,
+.strength-chip:focus-visible,
+.strength-chip.is-open{
+  z-index:30;
+  outline:none;
+  border-color:rgba(120,230,149,.55);
+  background:rgba(120,230,149,.1);
+  color:var(--green);
+  box-shadow:0 0 18px rgba(120,230,149,.16);
+  transform:translateY(-1px);
+}
+.strength-chip:hover .skill-tooltip,
+.strength-chip:focus-visible .skill-tooltip,
+.strength-chip.is-open .skill-tooltip{
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,0);
 }
 @media(max-width:700px){
   .strengths-bar{
     flex-direction:column;
-    gap:10px;
+    align-items:flex-start;
+    gap:14px;
     padding:22px 0;
+  }
+  .strengths-list{
+    justify-content:flex-start;
+    gap:8px;
+  }
+  .strength-chip{
+    padding:8px 12px;
+    font-size:.78rem;
   }
 }
 

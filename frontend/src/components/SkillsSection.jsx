@@ -381,6 +381,29 @@ function TechIcon({ type }) {
   }
 }
 
+const PERSONAL_STRENGTHS = [
+  {
+    name: 'Teamwork',
+    description: 'Collaborating reliably with teammates, communicating clearly, and supporting shared project goals.',
+  },
+  {
+    name: 'Logical & Analytical Thinking',
+    description: 'Breaking down complex technical problems step-by-step to build structured, practical solutions.',
+  },
+  {
+    name: 'Consistency',
+    description: 'Delivering steady, dependable work with strong attention to detail and follow-through.',
+  },
+  {
+    name: 'Integrity',
+    description: 'Taking ownership of responsibilities, communicating honestly, and upholding high standards.',
+  },
+  {
+    name: 'Willingness to Learn',
+    description: 'Adapting quickly to new technologies, team feedback, and professional engineering workflows.',
+  },
+];
+
 export default function SkillsSection() {
   const [activeFilter, setActiveFilter] = useState('all');
   const [openSkill, setOpenSkill] = useState(null);
@@ -471,7 +494,32 @@ export default function SkillsSection() {
 
       <div className="strengths-bar reveal" aria-label="Personal strengths">
         <span className="strengths-label">PERSONAL STRENGTHS</span>
-        <p>Teamwork, consistency, integrity, and willingness to learn.</p>
+        <div className="strengths-list">
+          {PERSONAL_STRENGTHS.map((strength) => {
+            const isOpen = openSkill === `strength:${strength.name}`;
+            return (
+              <button
+                type="button"
+                className={`strength-chip ${isOpen ? 'is-open' : ''}`}
+                style={{ '--skill-accent': '#78e695' }}
+                onClick={() => toggleSkill(`strength:${strength.name}`)}
+                onBlur={() =>
+                  setOpenSkill((current) =>
+                    current === `strength:${strength.name}` ? null : current
+                  )
+                }
+                aria-expanded={isOpen}
+                key={strength.name}
+              >
+                <span>{strength.name}</span>
+                <span className="skill-tooltip" role="tooltip">
+                  <strong>{strength.name}</strong>
+                  <span>{strength.description}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
