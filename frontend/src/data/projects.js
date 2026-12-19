@@ -8,6 +8,13 @@ const projects = [
   },
   {
     id: '2',
+    title: 'Your Property Partner',
+    description: 'Luxury real estate agent portfolio website for showcasing Kalea Heights by DMCI Homes in Cebu City, featuring interactive unit-type inquiry prefill, a filterable lightbox gallery, Google Maps directions, and direct multi-channel client lead capture.',
+    link: 'https://github.com/Marnol20/real-estate-agent-website',
+    tech: ['React', 'Vite', 'Tailwind CSS', 'JavaScript', 'Responsive UI', 'Vercel']
+  },
+  {
+    id: '3',
     title: 'SmartAssist',
     description: 'Idea / not yet built. SmartAssist uses an AI API to provide personalized help based on the user’s role and tasks. Users enter tasks, deadlines, and schedules, then the AI suggests priorities, organizes schedules, and identifies tasks that need attention. It is designed to focus on task management, scheduling, productivity, and role-related support.',
     link: null,

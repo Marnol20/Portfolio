@@ -4,6 +4,7 @@ import portrait from './assets/images/marnol-jay-tolo-suit.png';
 import tuloclicksPreview from './assets/images/tuloclicks-preview.jpg';
 import aquagasUserDashboard from './assets/images/aquagas-user-dashboard.png';
 import aquagasAdminDashboard from './assets/images/aquagas-admin-dashboard.png';
+import propertyPartnerPreview from './assets/images/property-partner-preview.jpg';
 import CursorTrail from './components/CursorTrail';
 import ScrollControls from './components/ScrollControls';
 import SkillsSection from './components/SkillsSection';
@@ -36,6 +37,16 @@ const projects = [
   },
   {
     number: '03',
+    title: 'Your Property Partner',
+    description: 'Luxury real estate agent portfolio website for showcasing Kalea Heights by DMCI Homes in Cebu City, featuring interactive unit-type inquiry prefill, a filterable lightbox gallery, Google Maps directions, and direct multi-channel client lead capture.',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'JavaScript', 'Responsive UI', 'Vercel'],
+    github: 'https://github.com/Marnol20/real-estate-agent-website',
+    label: 'WEB APP / REAL ESTATE',
+    image: propertyPartnerPreview,
+    caption: 'PLATFORM PREVIEW',
+  },
+  {
+    number: '04',
     title: 'SmartAssist',
     description: 'A planned AI productivity concept for tasks, schedules, deadlines, and role-specific support.',
     stack: ['AI API', 'Productivity'],
