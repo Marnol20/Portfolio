@@ -8,6 +8,7 @@ import propertyPartnerPreview from './assets/images/property-partner-preview.jpg
 import CursorTrail from './components/CursorTrail';
 import ScrollControls from './components/ScrollControls';
 import SkillsSection from './components/SkillsSection';
+import ProjectModal from './components/ProjectModal';
 
 const projects = [
   {
@@ -20,6 +21,12 @@ const projects = [
     featured: true,
     image: tuloclicksPreview,
     caption: 'PLATFORM PREVIEW',
+    highlights: [
+      'Event creation, approval workflows, and conference scheduling',
+      'Attendee event discovery with online ticket booking',
+      'Payment management and QR code-based digital ticketing',
+      'Dedicated interfaces for administrators, organizers, and attendees',
+    ],
   },
   {
     number: '02',
@@ -34,6 +41,12 @@ const projects = [
       { src: aquagasAdminDashboard, label: 'Admin Dashboard' },
     ],
     caption: 'USER & ADMIN DASHBOARDS',
+    highlights: [
+      'Real-time methane purity, tank pressure, and temperature telemetry via ESP32',
+      'Automated leak hazard alerts and remote 12V solenoid valve safety interlocks',
+      'AI-powered waste-to-biogas yield prediction and co-digestion batch tracking',
+      'Barangay LGU Admin Console with fleet overrides and collection scheduling',
+    ],
   },
   {
     number: '03',
@@ -44,6 +57,12 @@ const projects = [
     label: 'WEB APP / REAL ESTATE',
     image: propertyPartnerPreview,
     caption: 'PLATFORM PREVIEW',
+    highlights: [
+      'Luxury property showcase for Kalea Heights by DMCI Homes in Cebu City',
+      'Interactive unit-type selection with automatic inquiry form prefill',
+      'Filterable full-screen lightbox gallery for units and amenities',
+      'Integrated Google Maps directions and multi-channel client lead capture',
+    ],
   },
   {
     number: '04',
@@ -54,6 +73,11 @@ const projects = [
     label: 'CONCEPT / PLANNED',
     concept: true,
     image: null,
+    highlights: [
+      'Role-tailored AI productivity assistance for daily academic and work tasks',
+      'Smart priority suggestions for upcoming schedules and deadlines',
+      'Planned AI API integration for contextual reminders and workflow planning',
+    ],
   },
 ];
 
@@ -98,6 +122,8 @@ function App() {
   const [introComplete, setIntroComplete] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
   const [isMobilePointer, setIsMobilePointer] = useState(false);
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedScreenIndex, setSelectedScreenIndex] = useState(0);
   const headerRef = useRef(null);
   const heroRef = useRef(null);
   const portraitWrapRef = useRef(null);
@@ -394,13 +420,41 @@ function App() {
           <div className="project-list">
             {projects.map((project, index) => (
               <article className={`project-row reveal ${index % 2 ? 'project-row-reverse' : ''}`} key={project.title}>
-                <div className={`project-visual ${project.concept ? 'project-visual-concept' : ''} ${project.gallery ? 'project-visual-gallery' : ''}`} aria-label={`${project.title} preview`}>
+                <div
+                  className={`project-visual project-visual-clickable ${project.concept ? 'project-visual-concept' : ''} ${project.gallery ? 'project-visual-gallery' : ''}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Inspect ${project.title} preview and features`}
+                  onClick={() => {
+                    setSelectedScreenIndex(0);
+                    setSelectedProject(project);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      setSelectedScreenIndex(0);
+                      setSelectedProject(project);
+                    }
+                  }}
+                >
                   <div className="project-window">
-                    <div className="project-window-bar" aria-hidden="true"><i /><i /><i /><span>{project.title}</span></div>
+                    <div className="project-window-bar" aria-hidden="true">
+                      <i /><i /><i />
+                      <span>{project.title}</span>
+                      <b className="project-expand-hint">Click to inspect ↗</b>
+                    </div>
                     {project.gallery ? (
                       <div className="project-gallery">
-                        {project.gallery.map((screen) => (
-                          <figure className="project-screen" key={screen.label}>
+                        {project.gallery.map((screen, screenIdx) => (
+                          <figure
+                            className="project-screen"
+                            key={screen.label}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              setSelectedScreenIndex(screenIdx);
+                              setSelectedProject(project);
+                            }}
+                          >
                             <img src={screen.src} alt={`${project.title} ${screen.label}`} />
                             <figcaption>{screen.label}</figcaption>
                           </figure>
@@ -478,6 +532,11 @@ function App() {
       </main>
       <footer className="footer"><div className="container"><span className="brand-mark">MJT<span className="brand-dot">.</span></span><span>Built with purpose.</span><span>© {new Date().getFullYear()} Marnol Jay Tolo</span></div></footer>
       <ScrollControls />
+      <ProjectModal
+        project={selectedProject}
+        initialScreenIndex={selectedScreenIndex}
+        onClose={() => setSelectedProject(null)}
+      />
     </div>
   );
 }
