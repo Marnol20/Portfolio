@@ -14,7 +14,7 @@ const projects = [
     number: '01',
     title: 'TuloClicks',
     description: 'An event and conference management system built to simplify planning, coordination, and attendee workflows.',
-    stack: ['React', 'Node.js'],
+    stack: ['React', 'Tailwind CSS', 'Node.js', 'MySQL'],
     github: 'https://github.com/Marnol20/TuloClicks',
     label: 'FEATURED PROJECT',
     featured: true,
@@ -422,7 +422,7 @@ function App() {
                   <div className="project-top"><span>{project.number} / {project.label}</span>{project.status && <strong>{project.status}</strong>}</div>
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
-                  <div className="project-bottom"><div>{project.stack.map((item) => <span key={item}>{item}</span>)}</div>{project.github && <a href={project.github} target="_blank" rel="noreferrer">View project <Arrow /></a>}</div>
+                  <div className="project-bottom"><div>{project.stack.map((item) => <span key={item}>{item}</span>)}</div>{project.github && <a href={project.github} target="_blank" rel="noreferrer">GitHub <Arrow /></a>}</div>
                 </div>
               </article>
             ))}
