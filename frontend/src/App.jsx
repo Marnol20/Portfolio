@@ -41,7 +41,7 @@ const projects = [
     stack: ['Next.js', 'TypeScript', 'Node.js', 'Supabase', 'Gemini AI', 'Cloudflare'],
     github: 'https://github.com/VanquishVoid/AmbagUp',
     live: 'https://app.ambagup.workers.dev',
-    label: 'FULL-STACK / AI + FINTECH',
+    label: 'COLLABORATIVE PROJECT / AI + FINTECH',
     image: ambagupHero,
     modalScreens: [
       { src: ambagupHero, label: 'Landing Page' },
