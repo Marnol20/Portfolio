@@ -1380,3 +1380,17 @@ section[id]{scroll-margin-top:84px}
 @media(prefers-reduced-motion:reduce){
   .project-modal-backdrop,.project-modal{animation:none}
 }
+
+/* Dual project action links (Live + GitHub) */
+.project-links{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  flex-shrink:0;
+}
+.project-link-live{
+  color:var(--text)!important;
+}
+.project-link-live:hover{
+  color:var(--green)!important;
+}

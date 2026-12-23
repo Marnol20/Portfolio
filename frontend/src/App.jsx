@@ -4,6 +4,8 @@ import portrait from './assets/images/marnol-jay-tolo-suit.png';
 import tuloclicksPreview from './assets/images/tuloclicks-preview.jpg';
 import aquagasUserDashboard from './assets/images/aquagas-user-dashboard.png';
 import aquagasAdminDashboard from './assets/images/aquagas-admin-dashboard.png';
+import ambagupHero from './assets/images/ambagup-hero.jpg';
+import ambagupSignin from './assets/images/ambagup-signin.jpg';
 import propertyPartnerPreview from './assets/images/property-partner-preview.jpg';
 import CursorTrail from './components/CursorTrail';
 import ScrollControls from './components/ScrollControls';
@@ -34,10 +36,32 @@ const projects = [
   },
   {
     number: '02',
+    title: 'AmbagUp',
+    description: 'AI-powered Next.js group expense web app for Gemini receipt scanning, Taglish chat expense parsing, verified repayment tracking, and real-time barkada balance settlement.',
+    stack: ['Next.js', 'TypeScript', 'Node.js', 'Supabase', 'Gemini AI', 'Cloudflare'],
+    github: 'https://github.com/VanquishVoid/AmbagUp',
+    live: 'https://app.ambagup.workers.dev',
+    label: 'FULL-STACK / AI + FINTECH',
+    image: ambagupHero,
+    modalScreens: [
+      { src: ambagupHero, label: 'Landing Page' },
+      { src: ambagupSignin, label: 'Sign In Modal' },
+    ],
+    caption: 'PLATFORM PREVIEW',
+    highlights: [
+      'Gemini AI receipt scanning for automatic itemized expense capture',
+      'Taglish chat expense parsing to log shared costs naturally',
+      'Verified repayment tracking with clear proof-of-payment workflows',
+      'Real-time barkada balance settlement deployed on Cloudflare Workers',
+    ],
+  },
+  {
+    number: '03',
     title: 'TuloClicks',
     description: 'An event and conference management system built to simplify planning, coordination, and attendee workflows.',
     stack: ['React', 'Tailwind CSS', 'Node.js', 'MySQL'],
     github: 'https://github.com/Marnol20/TuloClicks',
+    live: 'https://tuloclicks.vercel.app/',
     label: 'FEATURED PROJECT',
     image: tuloclicksPreview,
     caption: 'PLATFORM PREVIEW',
@@ -49,11 +73,12 @@ const projects = [
     ],
   },
   {
-    number: '03',
+    number: '04',
     title: 'Your Property Partner',
     description: 'Luxury real estate agent portfolio website for showcasing Kalea Heights by DMCI Homes in Cebu City, featuring interactive unit-type inquiry prefill, a filterable lightbox gallery, Google Maps directions, and direct multi-channel client lead capture.',
     stack: ['React', 'Vite', 'Tailwind CSS', 'JavaScript', 'Responsive UI', 'Vercel'],
     github: 'https://github.com/Marnol20/real-estate-agent-website',
+    live: 'https://yourpropertypartner.vercel.app/',
     label: 'WEB APP / REAL ESTATE',
     image: propertyPartnerPreview,
     caption: 'PLATFORM PREVIEW',
@@ -65,7 +90,7 @@ const projects = [
     ],
   },
   {
-    number: '04',
+    number: '05',
     title: 'Point-of-Sale (POS) System',
     description: 'A web-based POS system built for sales processing, inventory management, receipt generation, sales reporting, and role-based staff access control.',
     stack: ['PHP', 'Laravel', 'MySQL', 'Tailwind CSS'],
@@ -80,7 +105,7 @@ const projects = [
     ],
   },
   {
-    number: '05',
+    number: '06',
     title: 'SmartAssist',
     description: 'A planned AI productivity concept for tasks, schedules, deadlines, and role-specific support.',
     stack: ['AI API', 'Productivity'],
@@ -491,7 +516,15 @@ function App() {
                   <div className="project-top"><span>{project.number} / {project.label}</span>{project.status && <strong>{project.status}</strong>}</div>
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
-                  <div className="project-bottom"><div>{project.stack.map((item) => <span key={item}>{item}</span>)}</div>{project.github && <a href={project.github} target="_blank" rel="noreferrer">GitHub <Arrow /></a>}</div>
+                  <div className="project-bottom">
+                    <div>{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
+                    {(project.github || project.live) && (
+                      <div className="project-links">
+                        {project.live && <a className="project-link-live" href={project.live} target="_blank" rel="noreferrer">Live <Arrow /></a>}
+                        {project.github && <a href={project.github} target="_blank" rel="noreferrer">GitHub <Arrow /></a>}
+                      </div>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}

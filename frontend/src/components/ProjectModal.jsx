@@ -13,14 +13,15 @@ export default function ProjectModal({ project, initialScreenIndex = 0, onClose 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
+    const screensList = project.modalScreens || project.gallery;
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onClose();
-      } else if (project.gallery && project.gallery.length > 1) {
+      } else if (screensList && screensList.length > 1) {
         if (event.key === 'ArrowRight') {
-          setActiveIndex((idx) => (idx + 1) % project.gallery.length);
+          setActiveIndex((idx) => (idx + 1) % screensList.length);
         } else if (event.key === 'ArrowLeft') {
-          setActiveIndex((idx) => (idx - 1 + project.gallery.length) % project.gallery.length);
+          setActiveIndex((idx) => (idx - 1 + screensList.length) % screensList.length);
         }
       }
     };
@@ -34,11 +35,13 @@ export default function ProjectModal({ project, initialScreenIndex = 0, onClose 
 
   if (!project) return null;
 
-  const screens = project.gallery
-    ? project.gallery
-    : project.image
-      ? [{ src: project.image, label: project.caption || 'Platform Preview' }]
-      : [];
+  const screens = project.modalScreens
+    ? project.modalScreens
+    : project.gallery
+      ? project.gallery
+      : project.image
+        ? [{ src: project.image, label: project.caption || 'Platform Preview' }]
+        : [];
 
   const activeScreen = screens[activeIndex] || screens[0] || null;
 
@@ -134,18 +137,28 @@ export default function ProjectModal({ project, initialScreenIndex = 0, onClose 
             </div>
 
             <div className="project-modal-actions">
-              {project.github && (
+              {project.live && (
                 <a
                   className="button primary"
+                  href={project.live}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Live Demo <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {project.github && (
+                <a
+                  className={`button ${project.live ? 'secondary' : 'primary'}`}
                   href={project.github}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Open on GitHub <span aria-hidden="true">↗</span>
+                  GitHub <span aria-hidden="true">↗</span>
                 </a>
               )}
               <button type="button" className="button secondary" onClick={onClose}>
-                Close preview
+                Close
               </button>
             </div>
           </div>
