@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import './App.css';
 import portrait from './assets/images/marnol-jay-tolo-suit.png';
-import tuloclicksPreview from './assets/images/tuloclicks-preview.jpg';
+import tuloclicksAdmin from './assets/images/tuloclicks-admin.jpg';
+import tuloclicksOrganizer from './assets/images/tuloclicks-organizer.jpg';
+import tuloclicksUser from './assets/images/tuloclicks-user.jpg';
 import aquagasUserDashboard from './assets/images/aquagas-user-dashboard.png';
 import aquagasAdminDashboard from './assets/images/aquagas-admin-dashboard.png';
 import ambagupHero from './assets/images/ambagup-hero.jpg';
@@ -43,7 +45,7 @@ const projects = [
     description: 'AI-powered Next.js group expense web app for Gemini receipt scanning, Taglish chat expense parsing, verified repayment tracking, and real-time barkada balance settlement.',
     stack: ['Next.js', 'TypeScript', 'Node.js', 'Supabase', 'Gemini AI', 'Cloudflare'],
     github: 'https://github.com/VanquishVoid/AmbagUp',
-    live: 'https://app.ambagup.workers.dev',
+    live: 'https://ambagup.devbased.workers.dev',
     label: 'COLLABORATIVE PROJECT / AI + FINTECH',
     image: ambagupHero,
     modalScreens: [
@@ -64,7 +66,7 @@ const projects = [
     description: 'Role-based point-of-sale web app for fast cart checkout, automatic VAT and discount calculation, inventory and customer management, and printable receipt tracking.',
     stack: ['Cloudflare Workers', 'Cloudflare D1', 'JavaScript', 'Bootstrap 5', 'Laravel', 'MySQL'],
     github: 'https://github.com/Marnol20/M-Loot',
-    live: 'https://pos.mloot.workers.dev',
+    live: 'https://pos.devbased.workers.dev',
     label: 'FULL-STACK / POS + RETAIL',
     image: mlootLogin,
     modalScreens: [
@@ -88,8 +90,13 @@ const projects = [
     github: 'https://github.com/Marnol20/TuloClicks',
     live: 'https://tuloclicks.vercel.app/',
     label: 'FEATURED PROJECT',
-    image: tuloclicksPreview,
-    caption: 'PLATFORM PREVIEW',
+    image: tuloclicksAdmin,
+    modalScreens: [
+      { src: tuloclicksAdmin, label: 'Admin Dashboard' },
+      { src: tuloclicksOrganizer, label: 'Organizer Dashboard' },
+      { src: tuloclicksUser, label: 'User Home' },
+    ],
+    caption: 'ADMIN, ORGANIZER & USER DASHBOARDS',
     highlights: [
       'Event creation, approval workflows, and conference scheduling',
       'Attendee event discovery with online ticket booking',
