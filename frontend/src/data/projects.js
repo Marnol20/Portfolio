@@ -15,6 +15,13 @@ const projects = [
   },
   {
     id: '3',
+    title: 'Point-of-Sale (POS) System',
+    description: 'A web-based POS system built for sales processing, inventory management, receipt generation, sales reporting, and role-based staff access control.',
+    link: null,
+    tech: ['PHP', 'Laravel', 'MySQL', 'Tailwind CSS']
+  },
+  {
+    id: '4',
     title: 'SmartAssist',
     description: 'Idea / not yet built. SmartAssist uses an AI API to provide personalized help based on the user’s role and tasks. Users enter tasks, deadlines, and schedules, then the AI suggests priorities, organizes schedules, and identifies tasks that need attention. It is designed to focus on task management, scheduling, productivity, and role-related support.',
     link: null,

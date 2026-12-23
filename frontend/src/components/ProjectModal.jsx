@@ -79,14 +79,18 @@ export default function ProjectModal({ project, initialScreenIndex = 0, onClose 
               </div>
             ) : (
               <div className="project-modal-concept">
-                <span>CONCEPT / EXPLORATION</span>
+                <span>{project.concept ? 'CONCEPT / EXPLORATION' : project.label}</span>
                 <strong>{project.title}</strong>
-                <div className="concept-topics">
-                  <span>Tasks</span>
-                  <span>Schedules</span>
-                  <span>Deadlines</span>
-                  <span>AI assistance</span>
-                </div>
+                {project.concept ? (
+                  <div className="concept-topics">
+                    <span>Tasks</span>
+                    <span>Schedules</span>
+                    <span>Deadlines</span>
+                    <span>AI assistance</span>
+                  </div>
+                ) : (
+                  <i className="project-modal-divider" aria-hidden="true" />
+                )}
               </div>
             )}
 
