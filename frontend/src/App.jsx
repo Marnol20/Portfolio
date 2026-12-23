@@ -6,6 +6,9 @@ import aquagasUserDashboard from './assets/images/aquagas-user-dashboard.png';
 import aquagasAdminDashboard from './assets/images/aquagas-admin-dashboard.png';
 import ambagupHero from './assets/images/ambagup-hero.jpg';
 import ambagupSignin from './assets/images/ambagup-signin.jpg';
+import mlootLogin from './assets/images/mloot-login.jpg';
+import mlootAdmin from './assets/images/mloot-admin.jpg';
+import mlootCashier from './assets/images/mloot-cashier.jpg';
 import propertyPartnerPreview from './assets/images/property-partner-preview.jpg';
 import CursorTrail from './components/CursorTrail';
 import ScrollControls from './components/ScrollControls';
@@ -57,6 +60,28 @@ const projects = [
   },
   {
     number: '03',
+    title: 'm-loot POS',
+    description: 'Role-based point-of-sale web app for fast cart checkout, automatic VAT and discount calculation, inventory and customer management, and printable receipt tracking.',
+    stack: ['Cloudflare Workers', 'Cloudflare D1', 'JavaScript', 'Bootstrap 5', 'Laravel', 'MySQL'],
+    github: 'https://github.com/Marnol20/M-Loot',
+    live: 'https://pos.mloot.workers.dev',
+    label: 'FULL-STACK / POS + RETAIL',
+    image: mlootLogin,
+    modalScreens: [
+      { src: mlootLogin, label: 'Login Terminal' },
+      { src: mlootAdmin, label: 'Admin Dashboard' },
+      { src: mlootCashier, label: 'Cashier Workspace' },
+    ],
+    caption: 'LIVE POS TERMINAL',
+    highlights: [
+      'Fast cart checkout with automatic VAT, discount, and change calculation',
+      'Role-based Admin Control Center and Cashier Workspace access control',
+      'Product inventory SKU/stock management and customer profile tracking',
+      'Printable sales receipts and full transaction history deployed on Cloudflare Workers & D1',
+    ],
+  },
+  {
+    number: '04',
     title: 'TuloClicks',
     description: 'An event and conference management system built to simplify planning, coordination, and attendee workflows.',
     stack: ['React', 'Tailwind CSS', 'Node.js', 'MySQL'],
@@ -73,7 +98,7 @@ const projects = [
     ],
   },
   {
-    number: '04',
+    number: '05',
     title: 'Your Property Partner',
     description: 'Luxury real estate agent portfolio website for showcasing Kalea Heights by DMCI Homes in Cebu City, featuring interactive unit-type inquiry prefill, a filterable lightbox gallery, Google Maps directions, and direct multi-channel client lead capture.',
     stack: ['React', 'Vite', 'Tailwind CSS', 'JavaScript', 'Responsive UI', 'Vercel'],
@@ -87,21 +112,6 @@ const projects = [
       'Interactive unit-type selection with automatic inquiry form prefill',
       'Filterable full-screen lightbox gallery for units and amenities',
       'Integrated Google Maps directions and multi-channel client lead capture',
-    ],
-  },
-  {
-    number: '05',
-    title: 'Point-of-Sale (POS) System',
-    description: 'A web-based POS system built for sales processing, inventory management, receipt generation, sales reporting, and role-based staff access control.',
-    stack: ['PHP', 'Laravel', 'MySQL', 'Tailwind CSS'],
-    github: null,
-    label: 'INDIVIDUAL PROJECT',
-    image: null,
-    highlights: [
-      'Web-based sales processing and checkout workflow with receipts',
-      'Inventory management for tracking products and stock levels',
-      'Sales reporting for monitoring transactions and performance',
-      'Role-based access control to manage staff permissions across system modules',
     ],
   },
   {

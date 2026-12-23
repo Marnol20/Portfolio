@@ -15,10 +15,10 @@ const projects = [
   },
   {
     id: '3',
-    title: 'Point-of-Sale (POS) System',
-    description: 'A web-based POS system built for sales processing, inventory management, receipt generation, sales reporting, and role-based staff access control.',
-    link: null,
-    tech: ['PHP', 'Laravel', 'MySQL', 'Tailwind CSS']
+    title: 'm-loot POS',
+    description: 'Role-based point-of-sale web app for fast cart checkout, automatic VAT and discount calculation, inventory and customer management, and printable receipt tracking.',
+    link: 'https://github.com/Marnol20/M-Loot',
+    tech: ['Cloudflare Workers', 'Cloudflare D1', 'JavaScript', 'Bootstrap 5', 'Laravel', 'MySQL']
   },
   {
     id: '4',
