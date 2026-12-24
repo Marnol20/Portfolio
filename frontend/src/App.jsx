@@ -16,6 +16,10 @@ import mlootLogin from './assets/images/mloot-login.jpg';
 import mlootAdmin from './assets/images/mloot-admin.jpg';
 import mlootCashier from './assets/images/mloot-cashier.jpg';
 import propertyPartnerPreview from './assets/images/property-partner-preview.jpg';
+import propertyPartnerAbout from './assets/images/property-partner-about.jpg';
+import propertyPartnerDevelopment from './assets/images/property-partner-development.jpg';
+import propertyPartnerAmenities from './assets/images/property-partner-amenities.jpg';
+import propertyPartnerInquiry from './assets/images/property-partner-inquiry.png';
 import safedegreesDashboard from './assets/images/safedegrees-dashboard.png';
 import safedegreesMobile from './assets/images/safedegrees-mobile.jpg';
 import safedegreesPrototype from './assets/images/safedegrees-prototype.jpg';
@@ -129,6 +133,13 @@ const projects = [
     live: 'https://yourpropertypartner.vercel.app/',
     label: 'WEB APP / REAL ESTATE',
     image: propertyPartnerPreview,
+    modalScreens: [
+      { src: propertyPartnerPreview, label: 'Hero Preview' },
+      { src: propertyPartnerAbout, label: 'About Consultant' },
+      { src: propertyPartnerDevelopment, label: 'Featured Development' },
+      { src: propertyPartnerAmenities, label: 'Amenities' },
+      { src: propertyPartnerInquiry, label: 'Property Inquiry' },
+    ],
     caption: 'PLATFORM PREVIEW',
     highlights: [
       'Luxury property showcase for Kalea Heights by DMCI Homes in Cebu City',
