@@ -220,6 +220,7 @@ function App() {
   const [isMobilePointer, setIsMobilePointer] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [selectedScreenIndex, setSelectedScreenIndex] = useState(0);
+  const [slideTick, setSlideTick] = useState(0);
   const headerRef = useRef(null);
   const heroRef = useRef(null);
   const portraitWrapRef = useRef(null);
@@ -248,6 +249,15 @@ function App() {
       .then(() => setBackendStatus('API online'))
       .catch(() => setBackendStatus('API offline'));
   }, []);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || selectedProject) return undefined;
+    const timer = window.setInterval(() => {
+      setSlideTick((tick) => tick + 1);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [selectedProject]);
 
   useEffect(() => {
     const sections = navItems.map(([id]) => document.getElementById(id)).filter(Boolean);
@@ -514,7 +524,15 @@ function App() {
         <section id="projects" className="section container">
           <div className="section-intro reveal"><p className="eyebrow">02 / SELECTED WORK</p><h2>Projects that turn<br /><em>ideas into systems.</em></h2><p>Projects that reflect a practical approach to software, from event workflows to AI and IoT concepts.</p></div>
           <div className="project-list">
-            {projects.map((project, index) => (
+            {projects.map((project, index) => {
+              const allScreens = project.modalScreens || project.gallery || [];
+              const galleryPageCount = project.gallery ? Math.max(1, Math.ceil(allScreens.length / 2)) : 1;
+              const galleryStart = project.gallery ? (slideTick % galleryPageCount) * 2 : 0;
+              const visibleGallery = project.gallery ? allScreens.slice(galleryStart, galleryStart + 2) : [];
+              const activeImageIndex = !project.gallery && allScreens.length > 1 ? slideTick % allScreens.length : 0;
+              const activeImageScreen = !project.gallery && allScreens.length > 0 ? allScreens[activeImageIndex] : null;
+
+              return (
               <article className={`project-row reveal ${index % 2 ? 'project-row-reverse' : ''}`} key={project.title}>
                 <div
                   className={`project-visual project-visual-clickable ${project.concept ? 'project-visual-concept' : ''} ${project.gallery ? 'project-visual-gallery' : ''}`}
@@ -522,13 +540,13 @@ function App() {
                   tabIndex={0}
                   aria-label={`Inspect ${project.title} preview and features`}
                   onClick={() => {
-                    setSelectedScreenIndex(0);
+                    setSelectedScreenIndex(project.gallery ? galleryStart : activeImageIndex);
                     setSelectedProject(project);
                   }}
                   onKeyDown={(event) => {
                     if (event.key === 'Enter' || event.key === ' ') {
                       event.preventDefault();
-                      setSelectedScreenIndex(0);
+                      setSelectedScreenIndex(project.gallery ? galleryStart : activeImageIndex);
                       setSelectedProject(project);
                     }
                   }}
@@ -541,13 +559,13 @@ function App() {
                     </div>
                     {project.gallery ? (
                       <div className="project-gallery">
-                        {project.gallery.map((screen, screenIdx) => (
+                        {visibleGallery.map((screen, offset) => (
                           <figure
-                            className="project-screen"
-                            key={screen.label}
+                            className="project-screen project-slide-fade"
+                            key={screen.src}
                             onClick={(event) => {
                               event.stopPropagation();
-                              setSelectedScreenIndex(screenIdx);
+                              setSelectedScreenIndex(galleryStart + offset);
                               setSelectedProject(project);
                             }}
                           >
@@ -556,6 +574,8 @@ function App() {
                           </figure>
                         ))}
                       </div>
+                    ) : activeImageScreen ? (
+                      <img key={activeImageScreen.src} className="project-image project-slide-fade" src={activeImageScreen.src} alt={`${project.title} — ${activeImageScreen.label}`} />
                     ) : project.image ? (
                       <img className="project-image" src={project.image} alt={`${project.title} project screenshot`} />
                     ) : (
@@ -566,7 +586,7 @@ function App() {
                       </div>
                     )}
                   </div>
-                  <span className="visual-caption">{project.caption || (project.concept ? 'CONCEPT PRESENTATION' : 'SCREENSHOT READY')}</span>
+                  <span className="visual-caption">{activeImageScreen && allScreens.length > 1 ? activeImageScreen.label.toUpperCase() : (project.caption || (project.concept ? 'CONCEPT PRESENTATION' : 'SCREENSHOT READY'))}</span>
                 </div>
                 <div className="project-info">
                   <div className="project-top"><span>{project.number} / {project.label}</span>{project.status && <strong>{project.status}</strong>}</div>
@@ -583,7 +603,8 @@ function App() {
                   </div>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         </section>
 
