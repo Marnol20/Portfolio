@@ -255,7 +255,7 @@ function App() {
     if (reducedMotion || selectedProject) return undefined;
     const timer = window.setInterval(() => {
       setSlideTick((tick) => tick + 1);
-    }, 5000);
+    }, 10000);
     return () => window.clearInterval(timer);
   }, [selectedProject]);
 
