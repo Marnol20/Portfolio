@@ -24,6 +24,12 @@ import safedegreesDashboard from './assets/images/safedegrees-dashboard.png';
 import safedegreesMobile from './assets/images/safedegrees-mobile.jpg';
 import safedegreesPrototype from './assets/images/safedegrees-prototype.jpg';
 import safedegreesWiring from './assets/images/safedegrees-wiring.jpg';
+import giftglowHero from './assets/images/giftglow-hero.jpg';
+import giftglowCustomizer from './assets/images/giftglow-customizer.jpg';
+import giftglowThemes from './assets/images/giftglow-themes.jpg';
+import giftglowLiveTree from './assets/images/giftglow-live-tree.jpg';
+import giftglowWishes from './assets/images/giftglow-wishes.jpg';
+import giftglowInvite from './assets/images/giftglow-invite.jpg';
 import CursorTrail from './components/CursorTrail';
 import ScrollControls from './components/ScrollControls';
 import SkillsSection from './components/SkillsSection';
@@ -173,6 +179,31 @@ const projects = [
   },
   {
     number: '07',
+    title: 'GiftGlow',
+    description: 'Collaborative interactive Christmas gifting web app featuring real-time tree and gift customization, multi-contributor invites, auto-fitted multi-wallet QR framing, and edge persistence on Cloudflare.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Cloudflare Workers', 'Cloudflare D1'],
+    github: 'https://github.com/Marnol20/GiftGlow',
+    live: 'https://giftglow.devbased.workers.dev',
+    label: 'FULL-STACK / WEB APP',
+    image: giftglowHero,
+    modalScreens: [
+      { src: giftglowHero, label: 'Landing Page' },
+      { src: giftglowCustomizer, label: 'Tree Customizer' },
+      { src: giftglowThemes, label: 'Themes & Contributors' },
+      { src: giftglowLiveTree, label: 'Public Christmas Tree' },
+      { src: giftglowWishes, label: 'Holiday Wishes' },
+      { src: giftglowInvite, label: 'Contributor Invite' },
+    ],
+    caption: 'COLLABORATIVE GIFTING PLATFORM',
+    highlights: [
+      'Real-time interactive Christmas tree and gift box customization with festive themes and snowfall',
+      'Multi-contributor invite links supporting up to 20 family members or friends on one shared tree',
+      'Auto-fitted multi-wallet QR framing for GCash, Maya, GoTyme, SeaBank, and Bank QR codes',
+      'Public holiday wishes board and edge persistence powered by Cloudflare Workers & D1',
+    ],
+  },
+  {
+    number: '08',
     title: 'SmartAssist',
     description: 'A planned AI productivity concept for tasks, schedules, deadlines, and role-specific support.',
     stack: ['AI API', 'Productivity'],
