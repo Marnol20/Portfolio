@@ -232,6 +232,7 @@ function App() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [selectedScreenIndex, setSelectedScreenIndex] = useState(0);
   const [slideTick, setSlideTick] = useState(0);
+  const [visitCount, setVisitCount] = useState(null);
   const headerRef = useRef(null);
   const heroRef = useRef(null);
   const portraitWrapRef = useRef(null);
@@ -249,6 +250,35 @@ function App() {
       window.clearTimeout(introTimer);
       document.body.classList.remove('intro-active');
     };
+  }, []);
+
+  useEffect(() => {
+    const storageKey = 'mjt_portfolio_visits';
+    const sessionKey = 'mjt_portfolio_visited_session';
+    const alreadyCounted = window.sessionStorage.getItem(sessionKey) === '1';
+    const endpoint = alreadyCounted
+      ? 'https://api.counterapi.dev/v1/marnol-portfolio/visits'
+      : 'https://api.counterapi.dev/v1/marnol-portfolio/visits/up';
+
+    fetch(endpoint)
+      .then((res) => {
+        if (!res.ok) throw new Error('Counter API error');
+        return res.json();
+      })
+      .then((data) => {
+        if (typeof data?.count === 'number') {
+          setVisitCount(data.count);
+          window.localStorage.setItem(storageKey, String(data.count));
+          window.sessionStorage.setItem(sessionKey, '1');
+        }
+      })
+      .catch(() => {
+        const cached = Number(window.localStorage.getItem(storageKey) || '0');
+        const nextCount = alreadyCounted ? Math.max(1, cached) : cached + 1;
+        window.localStorage.setItem(storageKey, String(nextCount));
+        window.sessionStorage.setItem(sessionKey, '1');
+        setVisitCount(nextCount);
+      });
   }, []);
 
   useEffect(() => {
@@ -667,6 +697,15 @@ function App() {
         </section>
       </main>
       <footer className="footer"><div className="container"><span className="brand-mark">MJT<span className="brand-dot">.</span></span><span>Built with purpose.</span><span>© {new Date().getFullYear()} Marnol Jay Tolo</span></div></footer>
+      {visitCount !== null && (
+        <div className="visitor-badge" title={`${visitCount.toLocaleString()} total site visits`} aria-label={`${visitCount.toLocaleString()} site visits`}>
+          <svg className="visitor-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span>{visitCount.toLocaleString()}</span>
+        </div>
+      )}
       <ScrollControls />
       <ProjectModal
         project={selectedProject}

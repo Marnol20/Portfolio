@@ -1113,6 +1113,41 @@ section[id]{scroll-margin-top:84px}
   outline:1px solid var(--green);
   outline-offset:4px;
 }
+
+/* Subtle bottom-left visitor counter badge */
+.visitor-badge{
+  position:fixed;
+  left:22px;
+  bottom:22px;
+  z-index:40;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 11px;
+  border:1px solid rgba(124,227,139,.22);
+  border-radius:999px;
+  background:rgba(10,14,12,.78);
+  backdrop-filter:blur(10px);
+  color:var(--text);
+  font:600 .68rem ui-monospace,SFMono-Regular,monospace;
+  letter-spacing:.06em;
+  box-shadow:0 10px 26px rgba(0,0,0,.35);
+  pointer-events:auto;
+  user-select:none;
+}
+.visitor-icon{
+  color:var(--green);
+  flex-shrink:0;
+  filter:drop-shadow(0 0 6px rgba(124,227,139,.5));
+}
+@media(max-width:700px){
+  .visitor-badge{
+    left:14px;
+    bottom:14px;
+    padding:6px 10px;
+    font-size:.62rem;
+  }
+}
 .project-expand-hint{
   margin-left:auto;
   color:var(--green);
