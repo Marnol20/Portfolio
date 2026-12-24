@@ -6,12 +6,20 @@ import tuloclicksOrganizer from './assets/images/tuloclicks-organizer.jpg';
 import tuloclicksUser from './assets/images/tuloclicks-user.jpg';
 import aquagasUserDashboard from './assets/images/aquagas-user-dashboard.png';
 import aquagasAdminDashboard from './assets/images/aquagas-admin-dashboard.png';
+import aquagasEsp32 from './assets/images/aquagas-esp32.jpg';
+import aquagasSolenoid from './assets/images/aquagas-solenoid.jpg';
+import aquagasPressureSensor from './assets/images/aquagas-pressure-sensor.jpg';
+import aquagasGasSensor from './assets/images/aquagas-gas-sensor.jpg';
 import ambagupHero from './assets/images/ambagup-hero.jpg';
 import ambagupSignin from './assets/images/ambagup-signin.jpg';
 import mlootLogin from './assets/images/mloot-login.jpg';
 import mlootAdmin from './assets/images/mloot-admin.jpg';
 import mlootCashier from './assets/images/mloot-cashier.jpg';
 import propertyPartnerPreview from './assets/images/property-partner-preview.jpg';
+import safedegreesDashboard from './assets/images/safedegrees-dashboard.png';
+import safedegreesMobile from './assets/images/safedegrees-mobile.jpg';
+import safedegreesPrototype from './assets/images/safedegrees-prototype.jpg';
+import safedegreesWiring from './assets/images/safedegrees-wiring.jpg';
 import CursorTrail from './components/CursorTrail';
 import ScrollControls from './components/ScrollControls';
 import SkillsSection from './components/SkillsSection';
@@ -31,7 +39,15 @@ const projects = [
       { src: aquagasUserDashboard, label: 'User Dashboard' },
       { src: aquagasAdminDashboard, label: 'Admin Dashboard' },
     ],
-    caption: 'USER & ADMIN DASHBOARDS',
+    modalScreens: [
+      { src: aquagasUserDashboard, label: 'User Dashboard' },
+      { src: aquagasAdminDashboard, label: 'Admin Dashboard' },
+      { src: aquagasEsp32, label: 'ESP32 IoT Controller' },
+      { src: aquagasSolenoid, label: 'Solenoid Valve & Scrubber' },
+      { src: aquagasPressureSensor, label: 'Pressure Sensor' },
+      { src: aquagasGasSensor, label: 'Methane Gas Sensor' },
+    ],
+    caption: 'DASHBOARDS & IOT HARDWARE',
     highlights: [
       'Real-time methane purity, tank pressure, and temperature telemetry via ESP32',
       'Automated leak hazard alerts and remote 12V solenoid valve safety interlocks',
@@ -123,6 +139,29 @@ const projects = [
   },
   {
     number: '06',
+    title: 'SafeDegrees',
+    description: 'SafeDegrees reads water temperature in real time with a waterproof DS18B20 thermal probe and an ESP32 microcontroller. It warns users with dysesthesia (impaired heat/cold sensation) through a Flutter mobile app, a cloud dashboard, and Bluetooth A2DP spoken voice alerts.',
+    stack: ['Flutter', 'Dart', 'ESP32', 'C++', 'DS18B20 Probe', 'Node.js', 'Render'],
+    github: 'https://github.com/cindigo-09/SafeDegrees-ESP32_Project',
+    live: 'https://safedegrees.onrender.com/',
+    label: 'IOT / MOBILE & CLOUD',
+    image: safedegreesDashboard,
+    modalScreens: [
+      { src: safedegreesDashboard, label: 'Web Dashboard' },
+      { src: safedegreesMobile, label: 'Mobile App' },
+      { src: safedegreesPrototype, label: 'Hardware Prototype' },
+      { src: safedegreesWiring, label: 'ESP32 Circuit' },
+    ],
+    caption: 'CLOUD DASHBOARD, MOBILE APP & HARDWARE',
+    highlights: [
+      'Real-time water temperature monitoring over local Wi-Fi and cloud sync using ESP32 and a waterproof DS18B20 probe',
+      'Smart HOT (≥35°C) and COLD (≤20°C) threshold alarms with hysteresis to prevent false triggers',
+      'Multi-device audio alerts across the Flutter mobile app, web browser, and paired Bluetooth A2DP speakers',
+      'Event logging, live trend history charts, and configurable safety thresholds built for users with dysesthesia',
+    ],
+  },
+  {
+    number: '07',
     title: 'SmartAssist',
     description: 'A planned AI productivity concept for tasks, schedules, deadlines, and role-specific support.',
     stack: ['AI API', 'Productivity'],
