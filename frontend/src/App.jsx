@@ -30,6 +30,8 @@ import giftglowThemes from './assets/images/giftglow-themes.jpg';
 import giftglowLiveTree from './assets/images/giftglow-live-tree.jpg';
 import giftglowWishes from './assets/images/giftglow-wishes.jpg';
 import giftglowInvite from './assets/images/giftglow-invite.jpg';
+import cebuPlumbingEcommerce from './assets/images/cebuplumbing-ecommerce.jpg';
+import cebuPlumbingAdmin from './assets/images/cebuplumbing-admin.png';
 import CursorTrail from './components/CursorTrail';
 import ScrollControls from './components/ScrollControls';
 import SkillsSection from './components/SkillsSection';
@@ -88,6 +90,27 @@ const projects = [
   },
   {
     number: '03',
+    title: 'Cebu Plumbing',
+    description: 'Full-stack React & Supabase e-commerce catalog and admin management portal for water treatment supplies, featuring automatic 80% pricing markup, custom image watermarking, real-time push notifications, and customer inquiry & review workflows.',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Supabase', 'PWA', 'Vercel'],
+    github: 'https://github.com/Marnol20/Personal-Sales-E-Commerce-Website',
+    live: 'https://cebuplumbing.vercel.app',
+    label: 'CLIENT PROJECT / E-COMMERCE + ADMIN PORTAL',
+    image: cebuPlumbingEcommerce,
+    modalScreens: [
+      { src: cebuPlumbingEcommerce, label: 'E-Commerce Storefront' },
+      { src: cebuPlumbingAdmin, label: 'Admin Management Portal' },
+    ],
+    caption: 'E-COMMERCE & ADMIN PORTAL',
+    highlights: [
+      'Full-stack React & Supabase product catalog for water treatment supplies and plumbing services',
+      'Automatic 80% pricing markup engine and custom image watermarking for product uploads',
+      'Real-time push notifications for incoming customer cart inquiries and orders',
+      'Dedicated Admin Management Portal for products, categories, inquiries, and customer reviews',
+    ],
+  },
+  {
+    number: '04',
     title: 'm-loot POS',
     description: 'Role-based point-of-sale web app for fast cart checkout, automatic VAT and discount calculation, inventory and customer management, and printable receipt tracking.',
     stack: ['Cloudflare Workers', 'Cloudflare D1', 'JavaScript', 'Bootstrap 5', 'Laravel', 'MySQL'],
@@ -109,7 +132,7 @@ const projects = [
     ],
   },
   {
-    number: '04',
+    number: '05',
     title: 'TuloClicks',
     description: 'An event and conference management system built to simplify planning, coordination, and attendee workflows.',
     stack: ['React', 'Tailwind CSS', 'Node.js', 'MySQL'],
@@ -131,7 +154,7 @@ const projects = [
     ],
   },
   {
-    number: '05',
+    number: '06',
     title: 'Your Property Partner',
     description: 'Luxury real estate agent portfolio website for showcasing Kalea Heights by DMCI Homes in Cebu City, featuring interactive unit-type inquiry prefill, a filterable lightbox gallery, Google Maps directions, and direct multi-channel client lead capture.',
     stack: ['React', 'Vite', 'Tailwind CSS', 'JavaScript', 'Responsive UI', 'Vercel'],
@@ -155,7 +178,7 @@ const projects = [
     ],
   },
   {
-    number: '06',
+    number: '07',
     title: 'SafeDegrees',
     description: 'SafeDegrees reads water temperature in real time with a waterproof DS18B20 thermal probe and an ESP32 microcontroller. It warns users with dysesthesia (impaired heat/cold sensation) through a Flutter mobile app, a cloud dashboard, and Bluetooth A2DP spoken voice alerts.',
     stack: ['Flutter', 'Dart', 'ESP32', 'C++', 'DS18B20 Probe', 'Node.js', 'Render'],
@@ -178,7 +201,7 @@ const projects = [
     ],
   },
   {
-    number: '07',
+    number: '08',
     title: 'GiftGlow',
     description: 'Collaborative interactive Christmas gifting web app featuring real-time tree and gift customization, multi-contributor invites, auto-fitted multi-wallet QR framing, and edge persistence on Cloudflare.',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Cloudflare Workers', 'Cloudflare D1'],
@@ -203,7 +226,7 @@ const projects = [
     ],
   },
   {
-    number: '08',
+    number: '09',
     title: 'SmartAssist',
     description: 'A planned AI productivity concept for tasks, schedules, deadlines, and role-specific support.',
     stack: ['AI API', 'Productivity'],
