@@ -31,6 +31,7 @@ import giftglowLiveTree from './assets/images/giftglow-live-tree.jpg';
 import giftglowWishes from './assets/images/giftglow-wishes.jpg';
 import giftglowInvite from './assets/images/giftglow-invite.jpg';
 import cebuPlumbingEcommerce from './assets/images/cebuplumbing-ecommerce.jpg';
+import cebuPlumbingProducts from './assets/images/cebuplumbing-products.jpg';
 import cebuPlumbingAdmin from './assets/images/cebuplumbing-admin.png';
 import CursorTrail from './components/CursorTrail';
 import ScrollControls from './components/ScrollControls';
@@ -99,6 +100,7 @@ const projects = [
     image: cebuPlumbingEcommerce,
     modalScreens: [
       { src: cebuPlumbingEcommerce, label: 'E-Commerce Storefront' },
+      { src: cebuPlumbingProducts, label: 'Product Catalog' },
       { src: cebuPlumbingAdmin, label: 'Admin Management Portal' },
     ],
     caption: 'E-COMMERCE & ADMIN PORTAL',
