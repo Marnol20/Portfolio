@@ -309,12 +309,13 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const storageKey = 'mjt_portfolio_visits';
-    const sessionKey = 'mjt_portfolio_visited_session';
-    const alreadyCounted = window.sessionStorage.getItem(sessionKey) === '1';
-    const endpoint = alreadyCounted
-      ? 'https://api.counterapi.dev/v1/marnol-portfolio/visits'
-      : 'https://api.counterapi.dev/v1/marnol-portfolio/visits/up';
+    const PREVIOUS_VISITORS = 7;
+    const countStorageKey = 'mjt_portfolio_unique_visitors';
+    const deviceFlagKey = 'mjt_portfolio_device_counted';
+    const deviceAlreadyCounted = window.localStorage.getItem(deviceFlagKey) === '1';
+    const endpoint = deviceAlreadyCounted
+      ? 'https://api.counterapi.dev/v1/marnol-jay-tolo-portfolio/unique-visitors'
+      : 'https://api.counterapi.dev/v1/marnol-jay-tolo-portfolio/unique-visitors/up';
 
     fetch(endpoint)
       .then((res) => {
@@ -323,16 +324,17 @@ function App() {
       })
       .then((data) => {
         if (typeof data?.count === 'number') {
-          setVisitCount(data.count);
-          window.localStorage.setItem(storageKey, String(data.count));
-          window.sessionStorage.setItem(sessionKey, '1');
+          const totalVisitors = PREVIOUS_VISITORS + data.count;
+          setVisitCount(totalVisitors);
+          window.localStorage.setItem(countStorageKey, String(totalVisitors));
+          window.localStorage.setItem(deviceFlagKey, '1');
         }
       })
       .catch(() => {
-        const cached = Number(window.localStorage.getItem(storageKey) || '0');
-        const nextCount = alreadyCounted ? Math.max(1, cached) : cached + 1;
-        window.localStorage.setItem(storageKey, String(nextCount));
-        window.sessionStorage.setItem(sessionKey, '1');
+        const cached = Number(window.localStorage.getItem(countStorageKey) || String(PREVIOUS_VISITORS));
+        const nextCount = deviceAlreadyCounted ? Math.max(PREVIOUS_VISITORS, cached) : cached + 1;
+        window.localStorage.setItem(countStorageKey, String(nextCount));
+        window.localStorage.setItem(deviceFlagKey, '1');
         setVisitCount(nextCount);
       });
   }, []);
@@ -754,10 +756,12 @@ function App() {
       </main>
       <footer className="footer"><div className="container"><span className="brand-mark">MJT<span className="brand-dot">.</span></span><span>Built with purpose.</span><span>© {new Date().getFullYear()} Marnol Jay Tolo</span></div></footer>
       {visitCount !== null && (
-        <div className="visitor-badge" title={`${visitCount.toLocaleString()} total site visits`} aria-label={`${visitCount.toLocaleString()} site visits`}>
+        <div className="visitor-badge" title={`${visitCount.toLocaleString()} unique visitors`} aria-label={`${visitCount.toLocaleString()} unique visitors`}>
           <svg className="visitor-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-            <circle cx="12" cy="12" r="3" />
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
           </svg>
           <span>{visitCount.toLocaleString()}</span>
         </div>
